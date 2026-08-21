@@ -247,6 +247,8 @@
   <button class="filter" data-filter="chili">Chili</button>
   <button class="filter" data-filter="sandwiches">Sandwiches &amp; Bagels</button>
   <button class="filter" data-filter="bowls">Bowls</button>
+  <button class="filter" data-filter="burgers">Burgers</button>
+  <button class="filter" data-filter="pizza">Pizza</button>
   <button class="filter" data-filter="salads">Salads</button>
   <button class="filter" data-filter="mexican">Mexican</button>
   <button class="filter" data-filter="mediterranean">Mediterranean</button>
@@ -295,6 +297,13 @@ const DATA = [
 
   {name:"Currito", cat:"bowls", walk:2, cuisine:"Build-Your-Own Bowls", price:"$$", note:"Grain-and-greens bowls, very close to the hotel. Weekdays only, closes 3pm.", url:"https://www.google.com/maps/search/?api=1&query=Currito+Downtown+Cincinnati+OH&query_place_id=ChIJG901ZVqxQYgRVtdkj6_Yd90"},
 
+  {name:"Unexpected Burgers &amp; Bourbon", cat:"burgers", walk:4, cuisine:"Gourmet Burgers · Hotel Bar", price:"$$", note:"Inside the Kinley Hotel — has table service, but it's a casual hotel bar-and-burger spot that turns tables quickly. Closed 11am\u20134pm daily (breakfast/dinner only), so only works if your break lands in the dinner window.", url:"https://www.google.com/maps/search/?api=1&query=Unexpected+Burgers+and+Bourbon+Cincinnati+OH&query_place_id=ChIJ-TC7LVGxQYgRxm0bLressfM"},
+  {name:"BRU Burger Bar", cat:"burgers", walk:4, cuisine:"Gourmet Burgers", price:"$$", note:"Full table service, but it's a casual burger-and-beer spot — faster turnaround than a typical sit-down restaurant if you order right away.", url:"https://www.google.com/maps/search/?api=1&query=BRU+Burger+Bar+Cincinnati+OH&query_place_id=ChIJ0_x2u1CxQYgRlq61dNgZ_Bc"},
+  {name:"Milkman", cat:"burgers", walk:9, cuisine:"Smashburgers &amp; Shakes", price:"$$", note:"True counter-order smashburgers — order at the register, no server. A bit further out than most of this list, so only if your break has room.", url:"https://www.google.com/maps/search/?api=1&query=Milkman+Cincinnati+OH&query_place_id=ChIJr2nEfjaxQYgR67zP7wlAgo8"},
+
+  {name:"Mad Anthony's", cat:"pizza", walk:8, cuisine:"New Haven-Style Pizza", price:"$", note:"Table service, but pizzerias generally move fast — good if the group wants a real pizza sit-down without the full-restaurant pace.", url:"https://www.google.com/maps/search/?api=1&query=Mad+Anthony%27s+8th+Street+Cincinnati+OH&query_place_id=ChIJ2R3Aaf2xQYgRi4BkHLnVgGw"},
+  {name:"Trecento", cat:"pizza", walk:7, cuisine:"Casual Italian &amp; Pizza", price:"$$", note:"Casual Italian spot with wood-fired pizza — quicker pace than a full-course Italian restaurant. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Trecento+Cincinnati+OH&query_place_id=ChIJ54cXIACxQYgRi1We3fv0P7g"},
+
   {name:"Green District Salads", cat:"salads", walk:4, cuisine:"Salads &amp; Grain Bowls", price:"$", note:"Build-your-own, fast. Weekdays only, closes 4pm.", url:"https://www.google.com/maps/search/?api=1&query=Green+District+Salads+Fountain+Square+Cincinnati+OH&query_place_id=ChIJDZHhY6GxQYgR4xf3x_kN4Uo"},
 
   {name:"Mazunte Centro", cat:"mexican", walk:7, cuisine:"Mexican · Tacos", price:"$", note:"Oaxacan-style tacos, quick counter order.", url:"https://www.google.com/maps/search/?api=1&query=Mazunte+Centro+Cincinnati+OH&query_place_id=ChIJde5FzvSxQYgR2vJjwf92sNE"},
@@ -314,12 +323,14 @@ const CATEGORY_LABELS = {
   chili: "Chili",
   sandwiches: "Sandwiches",
   bowls: "Bowls",
+  burgers: "Burgers",
+  pizza: "Pizza",
   salads: "Salads",
   mexican: "Mexican",
   mediterranean: "Mediterranean",
   foodhall: "Food Hall",
 };
-const ORDER = ["hotel","chili","chicken","sandwiches","bowls","salads","mexican","mediterranean","foodhall","bakery","dessert","coffee"];
+const ORDER = ["hotel","chili","chicken","sandwiches","bowls","burgers","pizza","salads","mexican","mediterranean","foodhall","bakery","dessert","coffee"];
 
 function render(filter){
   const main = document.getElementById('main');
