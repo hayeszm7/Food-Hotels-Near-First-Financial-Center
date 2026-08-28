@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Netherland Nightcap — Bar Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#E9E2CF;
+    --cream-2:#F4EFE2;
+    --forest:#0E3B37;
+    --forest-2:#154F49;
+    --brass:#B98A3E;
+    --brass-light:#D9B871;
+    --burgundy:#7C2B33;
+    --ink:#1B1B18;
+    --line: rgba(14,59,55,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Jost', sans-serif; font-weight:400; -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+  header{
+    position:relative;
+    background:radial-gradient(ellipse at 50% 120%, #1a2f52 0%, var(--forest) 55%, var(--forest) 100%);
+    color:var(--cream-2); padding:64px 24px 40px; overflow:hidden; text-align:center; border-bottom:6px solid var(--brass);
+  }
+  .stars{
+    position:absolute; inset:0; opacity:0.5; pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, var(--brass-light), transparent),
+      radial-gradient(1.5px 1.5px at 80% 15%, var(--brass-light), transparent),
+      radial-gradient(1px 1px at 25% 60%, var(--cream), transparent),
+      radial-gradient(1px 1px at 60% 30%, var(--cream), transparent),
+      radial-gradient(1.5px 1.5px at 90% 70%, var(--brass-light), transparent),
+      radial-gradient(1px 1px at 45% 80%, var(--cream), transparent),
+      radial-gradient(1.5px 1.5px at 70% 50%, var(--brass-light), transparent),
+      radial-gradient(1px 1px at 15% 90%, var(--cream), transparent);
+    background-size: 100% 100%;
+  }
+  .sunburst{
+    position:absolute; inset:0; opacity:0.10;
+    background:repeating-conic-gradient(from 0deg at 50% 100%, var(--brass) 0deg 4deg, transparent 4deg 12deg);
+    pointer-events:none;
+  }
+  .eyebrow{ position:relative; letter-spacing:0.35em; font-size:12px; text-transform:uppercase; color:var(--brass-light); margin:0 0 14px; }
+  h1{
+    position:relative; font-family:'Poiret One', cursive; font-weight:400;
+    font-size:clamp(38px, 7vw, 68px); letter-spacing:0.04em; margin:0 0 10px; line-height:1.05;
+  }
+  .subhead{ position:relative; font-size:15px; letter-spacing:0.06em; color:var(--cream); opacity:0.85; max-width:580px; margin:0 auto; }
+  .addr{
+    position:relative; margin-top:22px; display:inline-block; font-size:12px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:10px 20px; border:1px solid var(--brass); border-radius:2px; color:var(--brass-light);
+  }
+
+  .controls{
+    position:sticky; top:0; z-index:20; background:var(--cream); border-bottom:1px solid var(--line);
+    padding:16px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
+  }
+  .filter{
+    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--forest); color:var(--forest);
+    padding:9px 16px; border-radius:999px; cursor:pointer; transition:background .15s, color .15s;
+  }
+  .filter.active, .filter:hover{ background:var(--forest); color:var(--cream-2); }
+  .share-btn{
+    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    background:var(--burgundy); color:var(--cream-2); border:none; padding:10px 20px; border-radius:999px;
+    cursor:pointer; margin-left:auto;
+  }
+  .share-btn:hover{ background:#5f2028; }
+  .share-note{ font-size:12px; color:var(--forest-2); text-align:center; width:100%; margin-top:4px; min-height:16px; }
+
+  .map-wrap{ max-width:920px; margin:36px auto 8px; padding:0 20px; }
+  .map-frame{ border:6px solid var(--forest); outline:2px solid var(--brass); outline-offset:-6px; border-radius:2px; overflow:hidden; height:320px; }
+  .map-frame iframe{ width:100%; height:100%; border:0; display:block; }
+  .map-caption{ text-align:center; font-size:12px; letter-spacing:0.08em; color:var(--forest-2); margin-top:10px; text-transform:uppercase; }
+  .map-caption a{ color:var(--burgundy); text-decoration:none; border-bottom:1px solid var(--burgundy); }
+
+  main{ max-width:920px; margin:0 auto; padding:20px 20px 80px; }
+  .lead{ text-align:center; font-size:13.5px; color:#4b4b43; max-width:620px; margin:0 auto 30px; line-height:1.55; }
+  .section-title{ display:flex; align-items:center; gap:14px; margin:44px 0 6px; }
+  .section-title h2{ font-family:'Poiret One', cursive; font-size:25px; letter-spacing:0.03em; color:var(--forest); margin:0; white-space:nowrap; }
+  .section-title .rule{ flex:1; height:1px; background:linear-gradient(to right, var(--brass), transparent); }
+  .section-note{ font-size:13px; color:#5b5b52; margin:0 0 18px; line-height:1.5; }
+
+  .grid{ display:grid; gap:14px; }
+  .card{
+    position:relative; display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:center;
+    background:var(--cream-2); border:1px solid var(--line); border-left:4px solid var(--brass);
+    border-radius:3px; padding:16px 18px; transition:transform .12s, box-shadow .12s;
+  }
+  .card:hover{ transform:translateX(2px); box-shadow:0 4px 14px rgba(14,59,55,0.10); }
+
+  .badge{
+    width:60px; height:60px; border-radius:50%; background: var(--brass-light);
+    display:flex; align-items:center; justify-content:center; color:var(--forest);
+    text-align:center; flex-direction:column; line-height:1; border:3px solid var(--forest);
+  }
+  .badge .num{ font-family:'Poiret One',cursive; font-weight:700; font-size:20px; }
+  .badge .lbl{ font-size:7.5px; letter-spacing:0.05em; text-transform:uppercase; opacity:0.9; font-weight:600; }
+
+  .card-body h3{ margin:0 0 4px; font-weight:600; font-size:17px; color:var(--ink); }
+  .tags{ font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--forest-2); margin-bottom:6px; }
+  .tags .sep{ color:var(--brass); margin:0 6px; }
+  .note{ font-size:13.5px; color:#43433c; line-height:1.45; margin:0; }
+  .flag{ display:inline-block; margin-top:8px; font-size:12px; letter-spacing:0.02em; color:var(--burgundy); font-style:italic; line-height:1.4; }
+  .maplink{
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--forest); text-decoration:none;
+    border:1px solid var(--forest); padding:8px 14px; border-radius:999px; white-space:nowrap; display:inline-block;
+  }
+  .maplink:hover{ background:var(--forest); color:var(--cream-2); }
+
+  @media (max-width:560px){
+    .card{ grid-template-columns:52px 1fr; }
+    .card a.maplink{ grid-column:1 / -1; margin-top:8px; justify-self:start; }
+    .badge{ width:52px; height:52px; }
+  }
+
+  footer{ text-align:center; padding:30px 20px 50px; font-size:12px; color:#6b6b60; letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stars"></div>
+  <div class="sunburst"></div>
+  <p class="eyebrow">Carrier Conference · Last Call</p>
+  <h1>The Netherland Nightcap</h1>
+  <p class="subhead">Rooftop views, cocktail dens, wine bars, and one genuine speakeasy — every one of them within about a 15-minute walk of the hotel.</p>
+  <div class="addr">35 W 5th St · Cincinnati, OH</div>
+</header>
+
+<div class="controls">
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="rooftop">Rooftop</button>
+  <button class="filter" data-filter="cocktail">Cocktail Lounge</button>
+  <button class="filter" data-filter="wine">Wine Bar</button>
+  <button class="filter" data-filter="underground">Underground &amp; Speakeasy</button>
+  <button class="filter" data-filter="jazz">Jazz &amp; Live Music</button>
+  <button class="share-btn" id="shareBtn">Copy list to share</button>
+  <div class="share-note" id="shareNote"></div>
+</div>
+
+<div class="map-wrap">
+  <div class="map-frame">
+    <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Hilton+Cincinnati+Netherland+Plaza,35+W+5th+St,Cincinnati,OH+45202&output=embed"></iframe>
+  </div>
+  <p class="map-caption">Hilton Cincinnati Netherland Plaza — <a href="https://www.google.com/maps/place/Hilton+Cincinnati+Netherland+Plaza/@39.1007963,-84.5139009,17z" target="_blank" rel="noopener">open full map</a></p>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  Walk times are straight-line estimates, not turn-by-turn. Several close one or more nights early in the week — check before you head out.<br>
+  Rooftop seating is weather-dependent regardless of posted hours.
+</footer>
+
+<script>
+const DATA = [
+  {name:"Shires' Rooftop", cat:"rooftop", walk:3, feature:"Skyline View · Full Menu", price:"$$", note:"10th floor, the most restaurant-like of the rooftops \u2014 full food menu alongside the bar.", flag:"Open till 10\u201311pm most nights.", url:"https://www.google.com/maps/search/?api=1&query=Shires+Rooftop+Cincinnati+OH&query_place_id=ChIJdYMlEVCxQYgReJXtCumJxaQ"},
+  {name:"The Chase Rooftop Bar", cat:"rooftop", walk:6, feature:"Skyline &amp; River View", price:"$$", note:"Atop the new Moxy hotel. Good happy hour 4\u20136pm weekdays, tacos, a nice playlist, and a river view worth the trip alone.", flag:"Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=The+Chase+Rooftop+Bar+Cincinnati+OH&query_place_id=ChIJn19lMEGxQYgRxYDobYzmwHA"},
+  {name:"AC Upper Deck", cat:"rooftop", walk:8, feature:"River &amp; Stadium View", price:"$$", note:"String lights and a dual view \u2014 downtown skyline on one side, the river and Reds stadium on the other.", flag:"Closed Sun/Mon. Multiple reviews report it closing before its posted midnight time \u2014 call ahead for a late visit.", url:"https://www.google.com/maps/search/?api=1&query=AC+Upper+Deck+Cincinnati+OH&query_place_id=ChIJVVWV3kSxQYgRPQkCwdf-poI"},
+  {name:"Top of the Park at The Phelps", cat:"rooftop", walk:10, feature:"Skyline View · Live Music", price:"$$", note:"Fire pits, heaters, and live music most evenings until around 8:30pm. A genuine local favorite \u2014 expect a crowd.", flag:"Closed Mondays.", url:"https://www.google.com/maps/search/?api=1&query=Top+of+the+Park+at+The+Phelps+Cincinnati+OH&query_place_id=ChIJD0PHR1yxQYgR5vIav1hbyq4"},
+  {name:"Vista at Lytle Park", cat:"rooftop", walk:11, feature:"Park &amp; Skyline View", price:"$$", note:"Rooftop at The Lytle Park Hotel, overlooking the park and city \u2014 upscale small plates and cocktails.", flag:"Reviews are mixed on service pace when busy.", url:"https://www.google.com/maps/search/?api=1&query=Vista+at+Lytle+Park+Cincinnati+OH&query_place_id=ChIJa6kT0PGxQYgR8sZlNnzo1zg"},
+
+  {name:"Prim", cat:"cocktail", walk:1, feature:"Vintage Lounge · Craft Cocktails", price:"$$", note:"Right next to the hotel. Cozy, antique-filled cocktail lounge \u2014 charcuterie served on antique china, drinks arrive with etched ice cubes. A favorite for a girls'-night or dressed-up evening.", flag:"Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Prim+Cocktail+Lounge+Cincinnati+OH&query_place_id=ChIJp1DXWRGxQYgRy-AQsj7KZDU"},
+  {name:"The Righteous Room", cat:"cocktail", walk:5, feature:"Classic Cocktail Bar", price:"$$", note:"Laid-back upscale lounge vibe, well-trained bartenders, open late (till 2:30am most nights).", url:"https://www.google.com/maps/search/?api=1&query=The+Righteous+Room+Cincinnati+OH&query_place_id=ChIJv1xTUlexQYgRPqzMvc0KhiE"},
+  {name:"Revel OTR Urban Winery", cat:"wine", walk:11, feature:"Actual Working Urban Winery", price:"$$", note:"Not just a wine bar \u2014 wine is fermented and bottled on site. The owner does hands-on tastings for groups. Genuinely different from anything else on this list.", flag:"Closed Mondays.", url:"https://www.google.com/maps/search/?api=1&query=Revel+OTR+Urban+Winery+Cincinnati+OH&query_place_id=ChIJG8nq41exQYgRxW0AXu8pgUo"},
+  {name:"Sundry and Vice", cat:"cocktail", walk:12, feature:"Historic Building · Speakeasy Aesthetic", price:"$$", note:"Housed in a 100+ year old former druggist's shop. Bartenders taste-test their mixers daily for freshness \u2014 a serious cocktail program with a European speakeasy feel.", url:"https://www.google.com/maps/search/?api=1&query=Sundry+and+Vice+Cincinnati+OH&query_place_id=ChIJ3Rf-8f2zQYgRAqjgxWpAlSM"},
+  {name:"Ghost Baby", cat:"underground", walk:12, feature:"170-Year-Old Lagering Tunnels", price:"$$", note:"The most theatrical spot on this whole list \u2014 you descend four stories into genuine 19th-century beer-lagering tunnels beneath OTR. Velvet-drenched, live music, reservation strongly recommended.", flag:"Closed Sun/Mon. Doorman may prioritize reservations over walk-ins when busy.", url:"https://www.google.com/maps/search/?api=1&query=Ghost+Baby+Cincinnati+OH&query_place_id=ChIJ9zyc0tuzQYgRmnjD1EFPDmc"},
+  {name:"Longfellow", cat:"cocktail", walk:12, feature:"Repeat &quot;Best Bar in Cincinnati&quot;", price:"$$", note:"Wins the city's \"Best Bar\" award most years, for good reason \u2014 inventive, unusual cocktails, plus a surprisingly serious food menu (egg salad, pate, a scrap sandwich people rave about).", url:"https://www.google.com/maps/search/?api=1&query=Longfellow+Bar+Cincinnati+OH&query_place_id=ChIJqwohRP2zQYgR9VBdMJa-6bg"},
+  {name:"Low Spark", cat:"cocktail", walk:13, feature:"Cozy Neighborhood Bar · Aquarium", price:"$$", note:"Low lighting, a fish tank centerpiece, and a genuinely solid cocktail/beer list. A good low-key spot if the group wants to wind down rather than see and be seen.", url:"https://www.google.com/maps/search/?api=1&query=Low+Spark+Cincinnati+OH&query_place_id=ChIJf3I7w_2zQYgRYoanAw9Ibtk"},
+  {name:"Safi Wine Bar", cat:"wine", walk:14, feature:"Cozy &quot;Living Room&quot; Wine Bar", price:"$$", note:"Comfy seating and pillows, a genuinely great wine list, and $2 oysters plus half-price wine on Sundays.", flag:"Closed Mon/Tue.", url:"https://www.google.com/maps/search/?api=1&query=Safi+Wine+Bar+Cincinnati+OH&query_place_id=ChIJgSyzxP2zQYgRl2oHnqEhwjc"},
+  {name:"Nostalgia Wine &amp; Jazz Lounge", cat:"jazz", walk:15, feature:"Live Jazz &amp; Spoken Word", price:"$$", note:"Small, intimate, and elevated \u2014 live jazz some nights, poetry and spoken word events on others. Reservations recommended; it's a small room and fills up.", flag:"Closed Mon/Tue.", url:"https://www.google.com/maps/search/?api=1&query=Nostalgia+Wine+and+Jazz+Lounge+Cincinnati+OH&query_place_id=ChIJJw7PdRyzQYgRfHTs9yVuKUc"},
+];
+
+const CATEGORY_LABELS = {
+  rooftop: "Rooftop",
+  cocktail: "Cocktail Lounge",
+  wine: "Wine Bar",
+  underground: "Underground &amp; Speakeasy",
+  jazz: "Jazz &amp; Live Music",
+};
+const ORDER = ["rooftop","cocktail","wine","underground","jazz"];
+
+function render(filter){
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  const lead = document.createElement('p');
+  lead.className = 'lead';
+  lead.textContent = "Sorted closest-first within each category. Every spot here earns its place for a specific reason \u2014 check the note for what makes it worth the walk.";
+  main.appendChild(lead);
+
+  ORDER.forEach(cat=>{
+    if(filter !== 'all' && filter !== cat) return;
+    const items = DATA.filter(d=>d.cat===cat).sort((a,b)=>a.walk-b.walk);
+    if(!items.length) return;
+
+    const sectionTitle = document.createElement('div');
+    sectionTitle.className = 'section-title';
+    sectionTitle.innerHTML = `<h2>${CATEGORY_LABELS[cat]}</h2><div class="rule"></div>`;
+    main.appendChild(sectionTitle);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    items.forEach(d=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="badge">
+          <div class="num">${d.walk}</div>
+          <div class="lbl">min walk</div>
+        </div>
+        <div class="card-body">
+          <h3>${d.name}</h3>
+          <div class="tags">${d.feature}<span class="sep">·</span>${d.price}</div>
+          <p class="note">${d.note}</p>
+          ${d.flag ? `<span class="flag">${d.flag}</span>` : ''}
+        </div>
+        <a class="maplink" href="${d.url}" target="_blank" rel="noopener">Open in Maps</a>
+      `;
+      grid.appendChild(card);
+    });
+    main.appendChild(grid);
+  });
+}
+
+document.querySelectorAll('.filter').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.filter);
+  });
+});
+
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  const activeFilter = document.querySelector('.filter.active').dataset.filter;
+  const items = DATA.filter(d=> activeFilter==='all' || d.cat===activeFilter).sort((a,b)=>a.walk-b.walk);
+  let text = "THE NETHERLAND NIGHTCAP — Bar Guide\nHilton Cincinnati Netherland Plaza, 35 W 5th St\n\n";
+  ORDER.forEach(cat=>{
+    const group = items.filter(d=>d.cat===cat);
+    if(!group.length) return;
+    text += `${CATEGORY_LABELS[cat].replace('&amp;','&').replace('&quot;','"')}\n`;
+    group.forEach(d=>{
+      text += `  • ${d.name} — ${d.walk} min walk — ${d.feature.replace('&amp;','&').replace('&quot;','"')}\n`;
+    });
+    text += "\n";
+  });
+
+  const note = document.getElementById('shareNote');
+  try{
+    await navigator.clipboard.writeText(text);
+    note.textContent = "Copied — paste into Slack, email, or a text.";
+  }catch(e){
+    note.textContent = "Couldn't copy automatically — select and copy the list manually.";
+  }
+  setTimeout(()=>{ note.textContent = ''; }, 4000);
+});
+
+render('all');
+</script>
+</body>
+</html>
