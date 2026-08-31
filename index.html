@@ -253,6 +253,7 @@
   <button class="filter" data-filter="mexican">Mexican</button>
   <button class="filter" data-filter="mediterranean">Mediterranean</button>
   <button class="filter" data-filter="foodhall">Food Hall</button>
+  <button class="filter" data-filter="chinese">Chinese</button>
   <button class="share-btn" id="shareBtn">Copy list to share</button>
   <div class="share-note" id="shareNote"></div>
 </div>
@@ -312,6 +313,8 @@ const DATA = [
   {name:"Halal Food Inc", cat:"mediterranean", walk:8, cuisine:"Gyro · Shawarma · Falafel", price:"$$", note:"Widely regarded as some of the best gyro/shawarma downtown, made fresh to order. Go before 11am on weekdays — lines get long. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Halal+Food+Inc+Court+St+Cincinnati+OH&query_place_id=ChIJbclaGFmxQYgRsgTqmaxp_QU"},
 
   {name:"On the Rhine Eatery", cat:"foodhall", walk:8, cuisine:"Food Hall — BBQ, burgers, Asian street food, coffee", price:"$$", note:"Upscale food court above the downtown Kroger — several independent counters (Nati Q barbecue, Queen City Burger Co., Dope! Asian Street Fare, a Starbucks) under one roof. Good if your group can't agree on one place; everyone splits up and orders separately.", url:"https://www.google.com/maps/search/?api=1&query=On+the+Rhine+Eatery+Cincinnati+OH&query_place_id=ChIJWYAVEDCxQYgRNpSmUkcXB-U"},
+
+  {name:"Shanghai on Elm", cat:"chinese", walk:5, cuisine:"Chinese", price:"$$", note:"Reviewers specifically call out fast service and quick food during the day. Note this one has table service, unlike most of this list \u2014 but reviews describe it as genuinely quick for a sit-down spot.", flag:"Lunch service 11am\u20132pm; closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Shanghai+on+Elm+Cincinnati+OH&query_place_id=ChIJSWAt1dmxQYgR18h5RNyMnYQ"},
 ];
 
 const CATEGORY_LABELS = {
@@ -329,8 +332,9 @@ const CATEGORY_LABELS = {
   mexican: "Mexican",
   mediterranean: "Mediterranean",
   foodhall: "Food Hall",
+  chinese: "Chinese",
 };
-const ORDER = ["hotel","chili","chicken","sandwiches","bowls","burgers","pizza","salads","mexican","mediterranean","foodhall","bakery","dessert","coffee"];
+const ORDER = ["hotel","chili","chicken","sandwiches","bowls","burgers","pizza","salads","mexican","mediterranean","foodhall","chinese","bakery","dessert","coffee"];
 
 function render(filter){
   const main = document.getElementById('main');
