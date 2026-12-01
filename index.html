@@ -4,133 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The First Financial Guide — Conference Companion</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#E9E2CF;
-    --cream-2:#F4EFE2;
-    --forest:#0E3B37;
-    --forest-2:#154F49;
-    --brass:#B98A3E;
-    --brass-light:#D9B871;
-    --burgundy:#7C2B33;
-    --ink:#1B1B18;
-    --line: rgba(14,59,55,0.18);
+    /* Nucor brand palette */
+    --dark-green:#213B34;
+    --medium-green:#006325;
+    --light-green:#A1CEAD;
+    --pale-green:#D9E8E2;
+    --blue:#7CC5EB;
+    --light-blue:#BFE2F6;
+    --light-gray:#F5F4F0;
+    --black:#000000;
+    --white:#FFFFFF;
+    --line: rgba(33,59,52,0.16);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0; background:var(--cream); color:var(--ink);
-    font-family:'Jost', sans-serif; font-weight:400; -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--light-gray); color:var(--black);
+    font-family:Arial, Helvetica, sans-serif; font-weight:400; -webkit-font-smoothing:antialiased;
   }
   @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
 
   header{
     position:relative;
-    background:radial-gradient(ellipse at 50% -20%, var(--forest-2), var(--forest) 65%);
-    color:var(--cream-2); padding:56px 24px 32px; overflow:hidden; text-align:center; border-bottom:6px solid var(--brass);
+    background:var(--dark-green);
+    color:var(--white); padding:48px 24px 32px; overflow:hidden; text-align:center; border-bottom:4px solid var(--medium-green);
   }
-  .sunburst{
-    position:absolute; inset:0; opacity:0.12;
-    background:repeating-conic-gradient(from 0deg at 50% 0%, var(--brass) 0deg 4deg, transparent 4deg 12deg);
-    pointer-events:none;
-  }
-  .eyebrow{ position:relative; letter-spacing:0.35em; font-size:12px; text-transform:uppercase; color:var(--brass-light); margin:0 0 14px; }
+  .eyebrow{ position:relative; letter-spacing:0.2em; font-size:12px; text-transform:uppercase; color:var(--light-green); margin:0 0 14px; font-weight:bold; }
   h1{
-    position:relative; font-family:'Poiret One', cursive; font-weight:400;
-    font-size:clamp(34px, 6.5vw, 60px); letter-spacing:0.04em; margin:0 0 10px; line-height:1.05;
+    position:relative; font-family:Arial, Helvetica, sans-serif; font-weight:bold;
+    font-size:clamp(28px, 5.5vw, 46px); letter-spacing:0.01em; margin:0 0 10px; line-height:1.15;
   }
-  .subhead{ position:relative; font-size:14.5px; letter-spacing:0.04em; color:var(--cream); opacity:0.85; max-width:620px; margin:0 auto; }
+  .subhead{ position:relative; font-size:14.5px; letter-spacing:0.01em; color:var(--pale-green); max-width:620px; margin:0 auto; line-height:1.5; }
   .addr{
-    position:relative; margin-top:20px; display:inline-block; font-size:12px; letter-spacing:0.2em;
-    text-transform:uppercase; padding:10px 20px; border:1px solid var(--brass); border-radius:2px; color:var(--brass-light);
+    position:relative; margin-top:20px; display:inline-block; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; padding:9px 18px; border:1px solid var(--light-green); border-radius:2px; color:var(--white); font-weight:bold;
   }
 
   /* Page nav - the "different pages" switcher */
   .pagenav{
     position:sticky; top:0; z-index:30;
-    background:var(--forest);
+    background:var(--black);
     display:flex; justify-content:center; gap:0; flex-wrap:wrap;
-    border-bottom:4px solid var(--brass);
   }
   .pagetab{
     flex:1 1 auto; min-width:120px;
-    font-family:'Jost',sans-serif; font-size:14px; letter-spacing:0.1em; text-transform:uppercase;
-    background:transparent; border:none; color:var(--cream); opacity:0.6;
+    font-family:Arial, Helvetica, sans-serif; font-size:14px; letter-spacing:0.08em; text-transform:uppercase; font-weight:bold;
+    background:transparent; border:none; color:var(--white); opacity:0.65;
     padding:16px 18px; cursor:pointer; transition:opacity .15s, background .15s;
-    border-right:1px solid rgba(255,255,255,0.08);
+    border-right:1px solid rgba(255,255,255,0.12);
   }
   .pagetab:last-child{ border-right:none; }
-  .pagetab:hover{ opacity:0.9; background:rgba(255,255,255,0.05); }
-  .pagetab.active{ opacity:1; background:var(--forest-2); color:var(--brass-light); font-weight:600; }
+  .pagetab:hover{ opacity:0.9; background:rgba(255,255,255,0.08); }
+  .pagetab.active{ opacity:1; background:var(--medium-green); color:var(--white); }
 
   .controls{
-    position:sticky; top:52px; z-index:20; background:var(--cream); border-bottom:1px solid var(--line);
+    position:sticky; top:52px; z-index:20; background:var(--white); border-bottom:1px solid var(--line);
     padding:14px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
   }
   .filter{
-    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
-    background:transparent; border:1px solid var(--forest); color:var(--forest);
-    padding:8px 15px; border-radius:999px; cursor:pointer; transition:background .15s, color .15s;
+    font-family:Arial, Helvetica, sans-serif; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; font-weight:bold;
+    background:transparent; border:1.5px solid var(--dark-green); color:var(--dark-green);
+    padding:8px 15px; border-radius:3px; cursor:pointer; transition:background .15s, color .15s;
   }
-  .filter.active, .filter:hover{ background:var(--forest); color:var(--cream-2); }
+  .filter.active, .filter:hover{ background:var(--dark-green); color:var(--white); }
   .share-btn{
-    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
-    background:var(--burgundy); color:var(--cream-2); border:none; padding:9px 18px; border-radius:999px;
+    font-family:Arial, Helvetica, sans-serif; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; font-weight:bold;
+    background:var(--medium-green); color:var(--white); border:none; padding:9px 18px; border-radius:3px;
     cursor:pointer; margin-left:auto;
   }
-  .share-btn:hover{ background:#5f2028; }
-  .share-note{ font-size:12px; color:var(--forest-2); text-align:center; width:100%; margin-top:4px; min-height:16px; }
+  .share-btn:hover{ background:var(--dark-green); }
+  .share-note{ font-size:12px; color:var(--medium-green); text-align:center; width:100%; margin-top:4px; min-height:16px; font-weight:bold; }
 
   .map-wrap{ max-width:920px; margin:30px auto 8px; padding:0 20px; }
-  .map-frame{ border:6px solid var(--forest); outline:2px solid var(--brass); outline-offset:-6px; border-radius:2px; overflow:hidden; height:260px; }
+  .map-frame{ border:4px solid var(--dark-green); border-radius:2px; overflow:hidden; height:260px; }
   .map-frame iframe{ width:100%; height:100%; border:0; display:block; }
-  .map-caption{ text-align:center; font-size:12px; letter-spacing:0.08em; color:var(--forest-2); margin-top:10px; text-transform:uppercase; }
-  .map-caption a{ color:var(--burgundy); text-decoration:none; border-bottom:1px solid var(--burgundy); }
+  .map-caption{ text-align:center; font-size:12px; letter-spacing:0.04em; color:var(--dark-green); margin-top:10px; text-transform:uppercase; }
+  .map-caption a{ color:var(--medium-green); text-decoration:none; border-bottom:1px solid var(--medium-green); font-weight:bold; }
 
   main{ max-width:920px; margin:0 auto; padding:20px 20px 80px; }
-  .lead{ text-align:center; font-size:13.5px; color:#4b4b43; max-width:620px; margin:0 auto 26px; line-height:1.55; }
+  .lead{ text-align:center; font-size:13.5px; color:#333; max-width:620px; margin:0 auto 26px; line-height:1.55; }
   .section-title{ display:flex; align-items:center; gap:14px; margin:40px 0 6px; }
-  .section-title h2{ font-family:'Poiret One', cursive; font-size:24px; letter-spacing:0.03em; color:var(--forest); margin:0; white-space:nowrap; }
-  .section-title .rule{ flex:1; height:1px; background:linear-gradient(to right, var(--brass), transparent); }
+  .section-title h2{ font-family:Arial, Helvetica, sans-serif; font-size:21px; font-weight:bold; letter-spacing:0.01em; color:var(--dark-green); margin:0; white-space:nowrap; text-transform:uppercase; }
+  .section-title .rule{ flex:1; height:2px; background:var(--light-green); }
 
   .grid{ display:grid; gap:14px; }
   .card{
     position:relative; display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:center;
-    background:var(--cream-2); border:1px solid var(--line); border-left:4px solid var(--brass);
+    background:var(--white); border:1px solid var(--line); border-left:4px solid var(--medium-green);
     border-radius:3px; padding:16px 18px; transition:transform .12s, box-shadow .12s;
   }
-  .card:hover{ transform:translateX(2px); box-shadow:0 4px 14px rgba(14,59,55,0.10); }
+  .card:hover{ transform:translateX(2px); box-shadow:0 4px 14px rgba(33,59,52,0.12); }
 
   .badge{
-    width:58px; height:58px; border-radius:50%; background: var(--brass-light);
-    display:flex; align-items:center; justify-content:center; color:var(--forest);
-    text-align:center; flex-direction:column; line-height:1; border:3px solid var(--forest);
+    width:58px; height:58px; border-radius:50%; background: var(--blue);
+    display:flex; align-items:center; justify-content:center; color:var(--dark-green);
+    text-align:center; flex-direction:column; line-height:1; border:3px solid var(--dark-green);
   }
-  .badge.drive{ background: var(--cream-2); border-color: var(--burgundy); color: var(--burgundy); }
-  .badge .num{ font-family:'Poiret One',cursive; font-weight:700; font-size:20px; }
-  .badge .lbl{ font-size:7.5px; letter-spacing:0.05em; text-transform:uppercase; opacity:0.9; font-weight:600; }
+  .badge.drive{ background: var(--white); border-color: var(--medium-green); color: var(--medium-green); }
+  .badge .num{ font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:20px; }
+  .badge .lbl{ font-size:7.5px; letter-spacing:0.03em; text-transform:uppercase; opacity:0.9; font-weight:bold; }
 
-  .card-body h3{ margin:0 0 4px; font-weight:600; font-size:17px; color:var(--ink); }
-  .tags{ font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--forest-2); margin-bottom:6px; }
-  .tags .sep{ color:var(--brass); margin:0 6px; }
-  .note{ font-size:13.5px; color:#43433c; line-height:1.45; margin:0; }
-  .flag{ display:inline-block; margin-top:8px; font-size:12px; letter-spacing:0.02em; color:var(--burgundy); font-style:italic; line-height:1.4; }
+  .card-body h3{ margin:0 0 4px; font-weight:bold; font-size:17px; color:var(--black); }
+  .starclass{ color:var(--medium-green); font-size:13px; letter-spacing:0.02em; margin-left:6px; }
+  .tags{ font-size:11px; letter-spacing:0.03em; text-transform:uppercase; color:var(--dark-green); margin-bottom:6px; font-weight:bold; }
+  .tags .sep{ color:var(--light-green); margin:0 6px; }
+  .note{ font-size:13.5px; color:#333; line-height:1.45; margin:0; }
+  .flag{ display:inline-block; margin-top:8px; font-size:12px; letter-spacing:0.01em; color:var(--medium-green); font-style:italic; line-height:1.4; font-weight:bold; }
   .maplink{
-    font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--forest); text-decoration:none;
-    border:1px solid var(--forest); padding:8px 14px; border-radius:999px; white-space:nowrap; display:inline-block;
+    font-size:12px; letter-spacing:0.03em; text-transform:uppercase; color:var(--dark-green); text-decoration:none; font-weight:bold;
+    border:1.5px solid var(--dark-green); padding:7px 13px; border-radius:3px; white-space:nowrap; display:block; text-align:center;
   }
-  .maplink:hover{ background:var(--forest); color:var(--cream-2); }
+  .maplink:hover{ background:var(--dark-green); color:var(--white); }
+  .maplink.weblink{ margin-top:8px; border-color:var(--medium-green); color:var(--medium-green); }
+  .maplink.weblink:hover{ background:var(--medium-green); color:var(--white); }
+  .actions{ display:flex; flex-direction:column; gap:0; }
 
   @media (max-width:560px){
     .card{ grid-template-columns:52px 1fr; }
-    .card a.maplink{ grid-column:1 / -1; margin-top:8px; justify-self:start; }
+    .actions{ grid-column:1 / -1; margin-top:8px; flex-direction:row; flex-wrap:wrap; }
+    .maplink{ display:inline-block; }
+    .maplink.weblink{ margin-top:0; }
     .badge{ width:50px; height:50px; }
     .controls{ top:48px; }
   }
 
-  footer{ text-align:center; padding:28px 20px 50px; font-size:12px; color:#6b6b60; letter-spacing:0.04em; }
+  footer{ text-align:center; padding:28px 20px 50px; font-size:12px; color:#555; letter-spacing:0.02em; }
 </style>
 </head>
 <body>
@@ -266,21 +266,21 @@ const NIGHTCAP_LABELS = {rooftop:"Rooftop",cocktail:"Cocktail Lounge",wine:"Wine
 const NIGHTCAP_ORDER = ["rooftop","cocktail","wine","underground","jazz"];
 
 const HOTEL_DATA = [
-  {name:"Hyatt Regency Cincinnati", cat:"skywalk", walk:2, rating:"4.3★ (3,396)", tag:"Skywalk-Connected · Indoor Pool", price:"$$$", note:"The only hotel directly connected to the venue — an enclosed, indoor skywalk on level 2 takes you straight into the convention center without going outside. Check-in can get busy during convention rush hours.", url:"https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Cincinnati+OH&query_place_id=ChIJD-U8n1GxQYgRVyclSOG4bwg"},
-  {name:"Hilton Cincinnati Netherland Plaza", cat:"luxury", walk:4, rating:"4.0★ (5,355)", tag:"National Historic Landmark · Art Deco", price:"$$$", note:"A genuine architectural landmark. Home to The 1931 restaurant.", url:"https://www.google.com/maps/search/?api=1&query=Hilton+Cincinnati+Netherland+Plaza&query_place_id=ChIJ45vI-FCxQYgRfjXo0NC2rVc"},
-  {name:"The Cincinnatian Hotel, Curio Collection by Hilton", cat:"luxury", walk:4, rating:"4.0★ (2,229)", tag:"Historic (1882) · Boutique Luxury", price:"$$$", note:"Beautifully restored 1882 building, home to Mavericks bar.", url:"https://www.google.com/maps/search/?api=1&query=The+Cincinnatian+Hotel+Cincinnati+OH&query_place_id=ChIJEe1kauexQYgRoyhcms_XlTs"},
-  {name:"21c Museum Hotel Cincinnati", cat:"luxury", walk:6, rating:"4.4★ (2,800)", tag:"Contemporary Art Museum + Hotel", price:"$$$", note:"A functioning art museum built into the hotel, open 24 hours to guests.", url:"https://www.google.com/maps/search/?api=1&query=21c+Museum+Hotel+Cincinnati+OH&query_place_id=ChIJJU9HqVCxQYgRlu5WzWAGe70"},
-  {name:"Cincinnati's Fidelity Hotel", cat:"luxury", walk:9, rating:"4.9★ (137)", tag:"Brand New (opened mid-2026)", price:"$$$", note:"The highest-rated hotel on this entire list. A bit further out than the others in this category.", url:"https://www.google.com/maps/search/?api=1&query=Cincinnatis+Fidelity+Hotel&query_place_id=ChIJHTg5fMexQYgRkFHVN-ebEQ8"},
-  {name:"Kinley Cincinnati Downtown, a Tribute Portfolio Hotel", cat:"boutique", walk:4, rating:"4.2★ (335)", tag:"Stylish, Modern Design", price:"$$", note:"Sleek rooms, home to Unexpected Burgers & Bourbon. Rooms run small.", url:"https://www.google.com/maps/search/?api=1&query=Kinley+Cincinnati+Downtown&query_place_id=ChIJ9wgdMlGxQYgRe-mp4epfRN0"},
-  {name:"Moxy Cincinnati Downtown", cat:"boutique", walk:9, rating:"4.3★ (128)", tag:"Trendy, Rooftop Bar", price:"$$", note:"Quirky design, popular rooftop bar. Rooms run small and basic.", url:"https://www.google.com/maps/search/?api=1&query=Moxy+Cincinnati+Downtown&query_place_id=ChIJ-x6tgqmxQYgRUbX8oCPuM_U"},
-  {name:"voco the Clair Cincinnati Downtown by IHG", cat:"boutique", walk:12, rating:"4.3★ (781)", tag:"Modern, Sustainability-Focused", price:"$$", note:"The farthest boutique option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=voco+the+Clair+Cincinnati+Downtown&query_place_id=ChIJ53V6N1mxQYgRu_zXImmixUU"},
-  {name:"The Westin Cincinnati", cat:"business", walk:6, rating:"4.1★ (3,281)", tag:"Right on Fountain Square", price:"$$", note:"Can't beat the location. Lobby is on the 2nd floor, which some find confusing at first.", url:"https://www.google.com/maps/search/?api=1&query=The+Westin+Cincinnati&query_place_id=ChIJNQ_siVCxQYgRjtCcHatrBZI"},
-  {name:"Renaissance Cincinnati Downtown Hotel", cat:"business", walk:7, rating:"4.3★ (1,787)", tag:"Historic, Popular for Events", price:"$$", note:"Beautiful historic lobby, frequently praised staff.", url:"https://www.google.com/maps/search/?api=1&query=Renaissance+Cincinnati+Downtown+Hotel&query_place_id=ChIJQVpMg1qxQYgRIBt4QL6QIZM"},
-  {name:"Hampton Inn & Suites Cincinnati-Downtown", cat:"business", walk:5, rating:"4.0★ (1,282)", tag:"Reliable Mid-Range, Free Breakfast", price:"$$", note:"Consistently good value, friendly staff.", url:"https://www.google.com/maps/search/?api=1&query=Hampton+Inn+and+Suites+Cincinnati+Downtown&query_place_id=ChIJvUefz1CxQYgRM26M-1vXeXk"},
-  {name:"Courtyard by Marriott Cincinnati Downtown", cat:"business", walk:6, rating:"4.2★ (400)", tag:"Standard Business Hotel", price:"$$", note:"Clean, well-maintained. Historic bank vault visible near the fitness center.", url:"https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJQ_wu3yGxQYgR2xl-OnlAVZs"},
-  {name:"TownePlace Suites by Marriott Cincinnati Downtown", cat:"extended", walk:4, rating:"4.3★ (386)", tag:"Extended Stay · Kitchenette", price:"$$", note:"Close to the venue despite being an extended-stay property. Valet-only parking.", url:"https://www.google.com/maps/search/?api=1&query=TownePlace+Suites+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJWZ5yrfyxQYgRztiCVZcq3Fw"},
-  {name:"Homewood Suites by Hilton Cincinnati-Downtown", cat:"extended", walk:5, rating:"4.0★ (917)", tag:"Extended Stay · Full Kitchen", price:"$$", note:"Full kitchen with stovetop, good for longer stays.", url:"https://www.google.com/maps/search/?api=1&query=Homewood+Suites+by+Hilton+Cincinnati+Downtown&query_place_id=ChIJqx1ExVCxQYgRRKPSZYeQsgY"},
-  {name:"Residence Inn by Marriott Cincinnati Downtown/The Phelps", cat:"extended", walk:14, rating:"4.5★ (1,142)", tag:"Extended Stay · Rooftop Bar", price:"$$", note:"One of the best-reviewed hotels on this list. The farthest option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=Residence+Inn+by+Marriott+Cincinnati+Downtown+The+Phelps&query_place_id=ChIJU93XSFyxQYgRBgcnTIMg2Oo"},
+  {name:"Hyatt Regency Cincinnati", cat:"skywalk", walk:2, stars:4, rating:"4.3★ (3,396)", tag:"Skywalk-Connected · Indoor Pool", price:"$$$", note:"The only hotel directly connected to the venue — an enclosed, indoor skywalk on level 2 takes you straight into the convention center without going outside. Check-in can get busy during convention rush hours.", url:"https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Cincinnati+OH&query_place_id=ChIJD-U8n1GxQYgRVyclSOG4bwg", website:"https://www.hyatt.com/en-US/hotel/ohio/hyatt-regency-cincinnati/cinci"},
+  {name:"Hilton Cincinnati Netherland Plaza", cat:"luxury", walk:4, stars:4, rating:"4.0★ (5,355)", tag:"National Historic Landmark · Art Deco", price:"$$$", note:"A genuine architectural landmark. Home to The 1931 restaurant.", url:"https://www.google.com/maps/search/?api=1&query=Hilton+Cincinnati+Netherland+Plaza&query_place_id=ChIJ45vI-FCxQYgRfjXo0NC2rVc", website:"https://www.hilton.com/en/hotels/cvgnphf-hilton-cincinnati-netherland-plaza/"},
+  {name:"The Cincinnatian Hotel, Curio Collection by Hilton", cat:"luxury", walk:4, stars:4, rating:"4.0★ (2,229)", tag:"Historic (1882) · Boutique Luxury", price:"$$$", note:"Beautifully restored 1882 building, home to Mavericks bar.", url:"https://www.google.com/maps/search/?api=1&query=The+Cincinnatian+Hotel+Cincinnati+OH&query_place_id=ChIJEe1kauexQYgRoyhcms_XlTs", website:"https://www.hilton.com/en/hotels/cvgccqq-the-cincinnatian-hotel/"},
+  {name:"21c Museum Hotel Cincinnati", cat:"luxury", walk:6, stars:4, rating:"4.4★ (2,800)", tag:"Contemporary Art Museum + Hotel", price:"$$$", note:"A functioning art museum built into the hotel, open 24 hours to guests.", url:"https://www.google.com/maps/search/?api=1&query=21c+Museum+Hotel+Cincinnati+OH&query_place_id=ChIJJU9HqVCxQYgRlu5WzWAGe70", website:"https://www.21cmuseumhotels.com/cincinnati/"},
+  {name:"Cincinnati's Fidelity Hotel", cat:"luxury", walk:9, stars:5, rating:"4.9★ (137)", tag:"Brand New (opened mid-2026)", price:"$$$", note:"The highest-rated hotel on this entire list, and the only 5-star on it. A bit further out than the others in this category.", url:"https://www.google.com/maps/search/?api=1&query=Cincinnatis+Fidelity+Hotel&query_place_id=ChIJHTg5fMexQYgRkFHVN-ebEQ8", website:"https://www.fidelityhotels.com/cincinnati/"},
+  {name:"Kinley Cincinnati Downtown, a Tribute Portfolio Hotel", cat:"boutique", walk:4, stars:4, rating:"4.2★ (335)", tag:"Stylish, Modern Design", price:"$$", note:"Sleek rooms, home to Unexpected Burgers & Bourbon. Rooms run small.", url:"https://www.google.com/maps/search/?api=1&query=Kinley+Cincinnati+Downtown&query_place_id=ChIJ9wgdMlGxQYgRe-mp4epfRN0", website:"https://www.kinleycincinnati.com"},
+  {name:"Moxy Cincinnati Downtown", cat:"boutique", walk:9, stars:3, rating:"4.3★ (128)", tag:"Trendy, Rooftop Bar", price:"$$", note:"Quirky design, popular rooftop bar. Rooms run small and basic.", url:"https://www.google.com/maps/search/?api=1&query=Moxy+Cincinnati+Downtown&query_place_id=ChIJ-x6tgqmxQYgRUbX8oCPuM_U", website:"https://www.marriott.com/en-us/hotels/cvgdx-moxy-cincinnati-downtown/overview/"},
+  {name:"voco the Clair Cincinnati Downtown by IHG", cat:"boutique", walk:12, stars:4, rating:"4.3★ (781)", tag:"Modern, Sustainability-Focused", price:"$$", note:"The farthest boutique option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=voco+the+Clair+Cincinnati+Downtown&query_place_id=ChIJ53V6N1mxQYgRu_zXImmixUU", website:"https://www.ihg.com/voco/hotels/us/en/cincinnati/cvghs/hoteldetail"},
+  {name:"The Westin Cincinnati", cat:"business", walk:6, stars:4, rating:"4.1★ (3,281)", tag:"Right on Fountain Square", price:"$$", note:"Can't beat the location. Lobby is on the 2nd floor, which some find confusing at first.", url:"https://www.google.com/maps/search/?api=1&query=The+Westin+Cincinnati&query_place_id=ChIJNQ_siVCxQYgRjtCcHatrBZI", website:"https://www.marriott.com/en-us/hotels/cvgwi-the-westin-cincinnati/overview/"},
+  {name:"Renaissance Cincinnati Downtown Hotel", cat:"business", walk:7, stars:4, rating:"4.3★ (1,787)", tag:"Historic, Popular for Events", price:"$$", note:"Beautiful historic lobby, frequently praised staff.", url:"https://www.google.com/maps/search/?api=1&query=Renaissance+Cincinnati+Downtown+Hotel&query_place_id=ChIJQVpMg1qxQYgRIBt4QL6QIZM", website:"https://www.marriott.com/en-us/hotels/cvgbr-renaissance-cincinnati-downtown-hotel/overview/"},
+  {name:"Hampton Inn & Suites Cincinnati-Downtown", cat:"business", walk:5, stars:3, rating:"4.0★ (1,282)", tag:"Reliable Mid-Range, Free Breakfast", price:"$$", note:"Consistently good value, friendly staff.", url:"https://www.google.com/maps/search/?api=1&query=Hampton+Inn+and+Suites+Cincinnati+Downtown&query_place_id=ChIJvUefz1CxQYgRM26M-1vXeXk", website:"https://www.hilton.com/en/hotels/cvgvihx-hampton-suites-cincinnati-downtown/"},
+  {name:"Courtyard by Marriott Cincinnati Downtown", cat:"business", walk:6, stars:3, rating:"4.2★ (400)", tag:"Standard Business Hotel", price:"$$", note:"Clean, well-maintained. Historic bank vault visible near the fitness center.", url:"https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJQ_wu3yGxQYgR2xl-OnlAVZs", website:"https://www.marriott.com/hotels/travel/cvgct-courtyard-cincinnati-downtown/"},
+  {name:"TownePlace Suites by Marriott Cincinnati Downtown", cat:"extended", walk:4, stars:3, rating:"4.3★ (386)", tag:"Extended Stay · Kitchenette", price:"$$", note:"Close to the venue despite being an extended-stay property. Valet-only parking.", url:"https://www.google.com/maps/search/?api=1&query=TownePlace+Suites+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJWZ5yrfyxQYgRztiCVZcq3Fw", website:"https://www.marriott.com/en-us/hotels/cvgtw-towneplace-suites-cincinnati-downtown/overview/"},
+  {name:"Homewood Suites by Hilton Cincinnati-Downtown", cat:"extended", walk:5, stars:3, rating:"4.0★ (917)", tag:"Extended Stay · Full Kitchen", price:"$$", note:"Full kitchen with stovetop, good for longer stays.", url:"https://www.google.com/maps/search/?api=1&query=Homewood+Suites+by+Hilton+Cincinnati+Downtown&query_place_id=ChIJqx1ExVCxQYgRRKPSZYeQsgY", website:"https://www.hilton.com/en/hotels/cvgvshw-homewood-suites-cincinnati-downtown/"},
+  {name:"Residence Inn by Marriott Cincinnati Downtown/The Phelps", cat:"extended", walk:14, stars:3, rating:"4.5★ (1,142)", tag:"Extended Stay · Rooftop Bar", price:"$$", note:"One of the best-reviewed hotels on this list. The farthest option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=Residence+Inn+by+Marriott+Cincinnati+Downtown+The+Phelps&query_place_id=ChIJU93XSFyxQYgRBgcnTIMg2Oo", website:"https://www.marriott.com/en-us/hotels/cvgcd-residence-inn-cincinnati-downtown-the-phelps/overview/"},
 ];
 const HOTEL_LABELS = {skywalk:"Skywalk-Connected",luxury:"Luxury & Historic",boutique:"Upscale Boutique",business:"Business Hotels",extended:"Extended Stay & Suites"};
 const HOTEL_ORDER = ["skywalk","luxury","boutique","business","extended"];
@@ -364,18 +364,23 @@ function renderCards(){
       const card = document.createElement('div');
       card.className = 'card';
       const ratingTag = d.rating ? `${d.rating}<span class="sep">·</span>` : '';
+      const starClass = d.stars ? `<span class="starclass">${'★'.repeat(d.stars)}</span>` : '';
+      const websiteLink = d.website ? `<a class="maplink weblink" href="${d.website}" target="_blank" rel="noopener">Website</a>` : '';
       card.innerHTML = `
         <div class="badge">
           <div class="num">${d.walk}</div>
           <div class="lbl">min walk</div>
         </div>
         <div class="card-body">
-          <h3>${d.name}</h3>
+          <h3>${d.name}${starClass}</h3>
           <div class="tags">${ratingTag}${d.tag}<span class="sep">·</span>${d.price}</div>
           <p class="note">${d.note}</p>
           ${d.flag ? `<span class="flag">${d.flag}</span>` : ''}
         </div>
-        <a class="maplink" href="${d.url}" target="_blank" rel="noopener">Open in Maps</a>
+        <div class="actions">
+          <a class="maplink" href="${d.url}" target="_blank" rel="noopener">Open in Maps</a>
+          ${websiteLink}
+        </div>
       `;
       grid.appendChild(card);
     });
@@ -408,8 +413,10 @@ document.getElementById('shareBtn').addEventListener('click', async () => {
     if(!group.length) return;
     text += `${page.labels[cat]}\n`;
     group.forEach(d => {
+      const starsPart = d.stars ? ` — ${d.stars}-Star` : '';
       const ratingPart = d.rating ? ` — ${d.rating}` : '';
-      text += `  • ${d.name} — ${d.walk} min walk${ratingPart} — ${d.tag}\n`;
+      const websitePart = d.website ? ` — ${d.website}` : '';
+      text += `  • ${d.name}${starsPart} — ${d.walk} min walk${ratingPart} — ${d.tag}${websitePart}\n`;
     });
     text += "\n";
   });
