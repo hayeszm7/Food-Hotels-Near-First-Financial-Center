@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Netherland Break — Lunch Guide</title>
+<title>The First Financial Guide — Conference Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -21,354 +21,359 @@
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Jost', sans-serif;
-    font-weight:400;
-    -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Jost', sans-serif; font-weight:400; -webkit-font-smoothing:antialiased;
   }
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important; transition:none !important;}
-  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
 
   header{
     position:relative;
     background:radial-gradient(ellipse at 50% -20%, var(--forest-2), var(--forest) 65%);
-    color:var(--cream-2);
-    padding:64px 24px 40px;
-    overflow:hidden;
-    text-align:center;
-    border-bottom:6px solid var(--brass);
+    color:var(--cream-2); padding:56px 24px 32px; overflow:hidden; text-align:center; border-bottom:6px solid var(--brass);
   }
   .sunburst{
-    position:absolute;
-    inset:0;
-    opacity:0.16;
-    background:repeating-conic-gradient(from 0deg at 50% 0%,
-      var(--brass) 0deg 4deg, transparent 4deg 12deg);
+    position:absolute; inset:0; opacity:0.12;
+    background:repeating-conic-gradient(from 0deg at 50% 0%, var(--brass) 0deg 4deg, transparent 4deg 12deg);
     pointer-events:none;
   }
-  .eyebrow{
-    position:relative;
-    letter-spacing:0.35em;
-    font-size:12px;
-    text-transform:uppercase;
-    color:var(--brass-light);
-    margin:0 0 14px;
-  }
+  .eyebrow{ position:relative; letter-spacing:0.35em; font-size:12px; text-transform:uppercase; color:var(--brass-light); margin:0 0 14px; }
   h1{
-    position:relative;
-    font-family:'Poiret One', cursive;
-    font-weight:400;
-    font-size:clamp(38px, 7vw, 68px);
-    letter-spacing:0.04em;
-    margin:0 0 10px;
-    line-height:1.05;
+    position:relative; font-family:'Poiret One', cursive; font-weight:400;
+    font-size:clamp(34px, 6.5vw, 60px); letter-spacing:0.04em; margin:0 0 10px; line-height:1.05;
   }
-  .subhead{
-    position:relative;
-    font-size:15px;
-    letter-spacing:0.06em;
-    color:var(--cream);
-    opacity:0.85;
-    max-width:560px;
-    margin:0 auto;
-  }
+  .subhead{ position:relative; font-size:14.5px; letter-spacing:0.04em; color:var(--cream); opacity:0.85; max-width:620px; margin:0 auto; }
   .addr{
-    position:relative;
-    margin-top:22px;
-    display:inline-block;
-    font-size:12px;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    padding:10px 20px;
-    border:1px solid var(--brass);
-    border-radius:2px;
-    color:var(--brass-light);
+    position:relative; margin-top:20px; display:inline-block; font-size:12px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:10px 20px; border:1px solid var(--brass); border-radius:2px; color:var(--brass-light);
   }
+
+  /* Page nav - the "different pages" switcher */
+  .pagenav{
+    position:sticky; top:0; z-index:30;
+    background:var(--forest);
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    border-bottom:4px solid var(--brass);
+  }
+  .pagetab{
+    flex:1 1 auto; min-width:120px;
+    font-family:'Jost',sans-serif; font-size:14px; letter-spacing:0.1em; text-transform:uppercase;
+    background:transparent; border:none; color:var(--cream); opacity:0.6;
+    padding:16px 18px; cursor:pointer; transition:opacity .15s, background .15s;
+    border-right:1px solid rgba(255,255,255,0.08);
+  }
+  .pagetab:last-child{ border-right:none; }
+  .pagetab:hover{ opacity:0.9; background:rgba(255,255,255,0.05); }
+  .pagetab.active{ opacity:1; background:var(--forest-2); color:var(--brass-light); font-weight:600; }
 
   .controls{
-    position:sticky;
-    top:0;
-    z-index:20;
-    background:var(--cream);
-    border-bottom:1px solid var(--line);
-    padding:16px 20px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    align-items:center;
-    justify-content:center;
+    position:sticky; top:52px; z-index:20; background:var(--cream); border-bottom:1px solid var(--line);
+    padding:14px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
   }
   .filter{
-    font-family:'Jost',sans-serif;
-    font-size:13px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    background:transparent;
-    border:1px solid var(--forest);
-    color:var(--forest);
-    padding:9px 16px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:background .15s, color .15s;
+    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--forest); color:var(--forest);
+    padding:8px 15px; border-radius:999px; cursor:pointer; transition:background .15s, color .15s;
   }
-  .filter.active, .filter:hover{
-    background:var(--forest);
-    color:var(--cream-2);
-  }
+  .filter.active, .filter:hover{ background:var(--forest); color:var(--cream-2); }
   .share-btn{
-    font-family:'Jost',sans-serif;
-    font-size:13px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    background:var(--burgundy);
-    color:var(--cream-2);
-    border:none;
-    padding:10px 20px;
-    border-radius:999px;
-    cursor:pointer;
-    margin-left:auto;
+    font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    background:var(--burgundy); color:var(--cream-2); border:none; padding:9px 18px; border-radius:999px;
+    cursor:pointer; margin-left:auto;
   }
   .share-btn:hover{ background:#5f2028; }
-  .share-note{
-    font-size:12px;
-    color:var(--forest-2);
-    text-align:center;
-    width:100%;
-    margin-top:4px;
-    min-height:16px;
-  }
+  .share-note{ font-size:12px; color:var(--forest-2); text-align:center; width:100%; margin-top:4px; min-height:16px; }
 
-  .map-wrap{ max-width:920px; margin:36px auto 8px; padding:0 20px; }
-  .map-frame{
-    border:6px solid var(--forest);
-    outline:2px solid var(--brass);
-    outline-offset:-6px;
-    border-radius:2px;
-    overflow:hidden;
-    height:320px;
-  }
+  .map-wrap{ max-width:920px; margin:30px auto 8px; padding:0 20px; }
+  .map-frame{ border:6px solid var(--forest); outline:2px solid var(--brass); outline-offset:-6px; border-radius:2px; overflow:hidden; height:260px; }
   .map-frame iframe{ width:100%; height:100%; border:0; display:block; }
-  .map-caption{
-    text-align:center;
-    font-size:12px;
-    letter-spacing:0.08em;
-    color:var(--forest-2);
-    margin-top:10px;
-    text-transform:uppercase;
-  }
+  .map-caption{ text-align:center; font-size:12px; letter-spacing:0.08em; color:var(--forest-2); margin-top:10px; text-transform:uppercase; }
   .map-caption a{ color:var(--burgundy); text-decoration:none; border-bottom:1px solid var(--burgundy); }
 
   main{ max-width:920px; margin:0 auto; padding:20px 20px 80px; }
-  .lead{
-    text-align:center;
-    font-size:13.5px;
-    color:#4b4b43;
-    max-width:600px;
-    margin:0 auto 30px;
-    line-height:1.55;
-  }
-  .section-title{ display:flex; align-items:center; gap:14px; margin:44px 0 18px; }
-  .section-title h2{
-    font-family:'Poiret One', cursive;
-    font-size:25px;
-    letter-spacing:0.03em;
-    color:var(--forest);
-    margin:0;
-    white-space:nowrap;
-  }
+  .lead{ text-align:center; font-size:13.5px; color:#4b4b43; max-width:620px; margin:0 auto 26px; line-height:1.55; }
+  .section-title{ display:flex; align-items:center; gap:14px; margin:40px 0 6px; }
+  .section-title h2{ font-family:'Poiret One', cursive; font-size:24px; letter-spacing:0.03em; color:var(--forest); margin:0; white-space:nowrap; }
   .section-title .rule{ flex:1; height:1px; background:linear-gradient(to right, var(--brass), transparent); }
 
   .grid{ display:grid; gap:14px; }
   .card{
-    position:relative;
-    display:grid;
-    grid-template-columns:64px 1fr auto;
-    gap:16px;
-    align-items:center;
-    background:var(--cream-2);
-    border:1px solid var(--line);
-    border-left:4px solid var(--brass);
-    border-radius:3px;
-    padding:16px 18px;
-    transition:transform .12s, box-shadow .12s;
+    position:relative; display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:center;
+    background:var(--cream-2); border:1px solid var(--line); border-left:4px solid var(--brass);
+    border-radius:3px; padding:16px 18px; transition:transform .12s, box-shadow .12s;
   }
   .card:hover{ transform:translateX(2px); box-shadow:0 4px 14px rgba(14,59,55,0.10); }
 
   .badge{
-    width:60px; height:60px; border-radius:50%;
-    background: var(--brass-light);
-    display:flex; align-items:center; justify-content:center;
-    color:var(--forest); text-align:center; flex-direction:column; line-height:1;
-    border:3px solid var(--forest);
+    width:58px; height:58px; border-radius:50%; background: var(--brass-light);
+    display:flex; align-items:center; justify-content:center; color:var(--forest);
+    text-align:center; flex-direction:column; line-height:1; border:3px solid var(--forest);
   }
-  .badge .num{ font-family:'Poiret One',cursive; font-weight:700; font-size:22px; }
-  .badge .lbl{ font-size:8px; letter-spacing:0.06em; text-transform:uppercase; opacity:0.9; font-weight:600; }
+  .badge.drive{ background: var(--cream-2); border-color: var(--burgundy); color: var(--burgundy); }
+  .badge .num{ font-family:'Poiret One',cursive; font-weight:700; font-size:20px; }
+  .badge .lbl{ font-size:7.5px; letter-spacing:0.05em; text-transform:uppercase; opacity:0.9; font-weight:600; }
 
   .card-body h3{ margin:0 0 4px; font-weight:600; font-size:17px; color:var(--ink); }
   .tags{ font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--forest-2); margin-bottom:6px; }
   .tags .sep{ color:var(--brass); margin:0 6px; }
   .note{ font-size:13.5px; color:#43433c; line-height:1.45; margin:0; }
+  .flag{ display:inline-block; margin-top:8px; font-size:12px; letter-spacing:0.02em; color:var(--burgundy); font-style:italic; line-height:1.4; }
   .maplink{
-    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
-    color:var(--forest); text-decoration:none; border:1px solid var(--forest);
-    padding:8px 14px; border-radius:999px; white-space:nowrap; display:inline-block;
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--forest); text-decoration:none;
+    border:1px solid var(--forest); padding:8px 14px; border-radius:999px; white-space:nowrap; display:inline-block;
   }
   .maplink:hover{ background:var(--forest); color:var(--cream-2); }
 
   @media (max-width:560px){
     .card{ grid-template-columns:52px 1fr; }
     .card a.maplink{ grid-column:1 / -1; margin-top:8px; justify-self:start; }
-    .badge{ width:52px; height:52px; border-width:2px; }
+    .badge{ width:50px; height:50px; }
+    .controls{ top:48px; }
   }
 
-  footer{ text-align:center; padding:30px 20px 50px; font-size:12px; color:#6b6b60; letter-spacing:0.04em; }
+  footer{ text-align:center; padding:28px 20px 50px; font-size:12px; color:#6b6b60; letter-spacing:0.04em; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="sunburst"></div>
-  <p class="eyebrow">Carrier Conference · Break Guide</p>
-  <h1>The Netherland Break</h1>
-  <p class="subhead">Counter-service and the hotel's own restaurant — everything here gets your group back for the next session.</p>
-  <div class="addr">35 W 5th St · Cincinnati, OH</div>
+  <p class="eyebrow">Carrier Conference · Companion Guide</p>
+  <h1 id="pageTitle">The First Financial Break</h1>
+  <p class="subhead" id="pageSubhead">Counter-service lunch options near the convention center — formerly Duke Energy Convention Center, renamed First Financial Center in Feb. 2026.</p>
+  <div class="addr">525 Elm St · Cincinnati, OH</div>
 </header>
 
+<nav class="pagenav" id="pagenav">
+  <button class="pagetab active" data-page="lunch">Lunch</button>
+  <button class="pagetab" data-page="dinner">Dinner</button>
+  <button class="pagetab" data-page="nightcap">Nightcap</button>
+  <button class="pagetab" data-page="hotel">Hotels</button>
+</nav>
+
 <div class="controls">
-  <button class="filter active" data-filter="all">All</button>
-  <button class="filter" data-filter="hotel">In the Hotel</button>
-  <button class="filter" data-filter="coffee">Coffee &amp; Cafe</button>
-  <button class="filter" data-filter="bakery">Bakery</button>
-  <button class="filter" data-filter="dessert">Dessert</button>
-  <button class="filter" data-filter="chicken">Chicken</button>
-  <button class="filter" data-filter="chili">Chili</button>
-  <button class="filter" data-filter="sandwiches">Sandwiches &amp; Bagels</button>
-  <button class="filter" data-filter="bowls">Bowls</button>
-  <button class="filter" data-filter="burgers">Burgers</button>
-  <button class="filter" data-filter="pizza">Pizza</button>
-  <button class="filter" data-filter="salads">Salads</button>
-  <button class="filter" data-filter="mexican">Mexican</button>
-  <button class="filter" data-filter="mediterranean">Mediterranean</button>
-  <button class="filter" data-filter="foodhall">Food Hall</button>
-  <button class="filter" data-filter="chinese">Chinese</button>
+  <div id="filterRow" style="display:contents;"></div>
   <button class="share-btn" id="shareBtn">Copy list to share</button>
-  <div class="share-note" id="shareNote"></div>
 </div>
+<div class="share-note" id="shareNote" style="text-align:center;padding:4px 20px 0;"></div>
 
 <div class="map-wrap">
   <div class="map-frame">
     <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=Hilton+Cincinnati+Netherland+Plaza,35+W+5th+St,Cincinnati,OH+45202&output=embed"></iframe>
+      src="https://www.google.com/maps?q=First+Financial+Center,525+Elm+St,Cincinnati,OH+45202&output=embed"></iframe>
   </div>
-  <p class="map-caption">Hilton Cincinnati Netherland Plaza — <a href="https://www.google.com/maps/place/Hilton+Cincinnati+Netherland+Plaza/@39.1007963,-84.5139009,17z" target="_blank" rel="noopener">open full map</a></p>
+  <p class="map-caption">First Financial Center (formerly Duke Energy Convention Center) — <a href="https://www.google.com/maps/search/?api=1&query=First+Financial+Center+Cincinnati+OH&query_place_id=ChIJIS6rglGxQYgRWD_jhsOEf0Y" target="_blank" rel="noopener">open full map</a></p>
 </div>
 
 <main id="main"></main>
 
-<footer>
-  Walk times are straight-line estimates, not turn-by-turn — add a couple minutes for lights and lobbies.<br>
-  Full-service restaurants that require a walk were left off this list on purpose — the one exception is The 1931, since it's inside the hotel and costs no travel time.
+<footer id="pageFooter">
+  Walk times are straight-line estimates, not turn-by-turn.
 </footer>
 
 <script>
-const DATA = [
-  {name:"The 1931", cat:"hotel", walk:0, cuisine:"American · Historic Dining Room", price:"$$", note:"Inside the Netherland Plaza — zero travel time either way. It's full-service, so still order right away, but there's no walk to eat into your break.", url:"https://www.google.com/maps/search/?api=1&query=The+1931+Cincinnati+OH&query_place_id=ChIJ45vI-FCxQYgRcEefS6S6D7k"},
+/* ========================= DATA ========================= */
 
-  {name:"The Kidd Coffee Company", cat:"coffee", walk:4, cuisine:"Coffee · Breakfast sandwiches", price:"$", note:"Inside the Cincinnatian Hotel. Closes 3pm.", url:"https://www.google.com/maps/search/?api=1&query=The+Kidd+Coffee+Company+Cincinnati+OH&query_place_id=ChIJ_XqUrd6xQYgR5afYriXUoKQ"},
-  {name:"Urbana Cafe", cat:"coffee", walk:3, cuisine:"Coffee · Pastries · Sandwiches", price:"$", note:"Right off Fountain Square, closes 5pm weekdays.", url:"https://www.google.com/maps/search/?api=1&query=Urbana+Cafe+Cincinnati+OH&query_place_id=ChIJnzedTlqxQYgRHHfcXRlfI3s"},
-  {name:"Lola's Coffee + Bar", cat:"coffee", walk:5, cuisine:"Coffee · Light bites", price:"$", note:"Calm spot a couple blocks south of the hotel.", url:"https://www.google.com/maps/search/?api=1&query=Lola%27s+Coffee+and+Bar+Cincinnati+OH&query_place_id=ChIJDQYHJFCxQYgRmc4Yw06NGj4"},
-  {name:"Starbucks (Walnut St)", cat:"coffee", walk:4, cuisine:"Coffee", price:"$", note:"Reliable standby, open 5am–7pm daily.", url:"https://www.google.com/maps/search/?api=1&query=Starbucks+Walnut+St+Cincinnati+OH&query_place_id=ChIJHdSGCVqxQYgRsurL7tJZkQI"},
-  {name:"Dunkin'", cat:"coffee", walk:3, cuisine:"Coffee · Donuts", price:"$", note:"Very close, but very short hours — closes noon Monday, 2pm Tue–Fri, closed weekends. Call ahead.", url:"https://www.google.com/maps/search/?api=1&query=Dunkin+Walnut+St+Cincinnati+OH&query_place_id=ChIJHy8kMfKxQYgRN1R5OZ0pUCc"},
-
-  {name:"Paris Baguette", cat:"bakery", walk:3, cuisine:"Bakery · Cafe · Sandwiches", price:"$$", note:"Self-serve tray-and-tongs bakery counter — pastries, coffee, pre-made sandwiches, very fast.", url:"https://www.google.com/maps/search/?api=1&query=Paris+Baguette+Cincinnati+OH&query_place_id=ChIJJ9qxORaxQYgRS_FK_dsnvv8"},
-  {name:"Bagel Stop", cat:"bakery", walk:6, cuisine:"Bagels · Sandwiches", price:"$", note:"Counter-order bagels and sandwiches. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Bagel+Stop+Cincinnati+OH&query_place_id=ChIJlRtl2VGxQYgRxW7TXAbZf_c"},
-
-  {name:"Graeter's Ice Cream", cat:"dessert", walk:3, cuisine:"Ice Cream · Cincinnati Institution", price:"$", note:"The famous French Pot ice cream — a fast treat if your break has room for something sweet instead of/after lunch.", url:"https://www.google.com/maps/search/?api=1&query=Graeter%27s+Ice+Cream+Cincinnati+OH&query_place_id=ChIJCVThnVCxQYgRf9ZQwwCHt-E"},
-
-  {name:"CityBird Tenders", cat:"chicken", walk:3, cuisine:"Chicken Tenders", price:"$$", note:"Fast counter service right on Fountain Square.", url:"https://www.google.com/maps/search/?api=1&query=CityBird+Tenders+Fountain+Square+Cincinnati+OH&query_place_id=ChIJ8U-5UBaxQYgRgrO4oY9Qh3Y"},
-
-  {name:"Skyline Chili", cat:"chili", walk:3, cuisine:"Cincinnati Chili", price:"$$", note:"The essential Cincinnati order — 3-way, coney, in and out fast.", url:"https://www.google.com/maps/search/?api=1&query=Skyline+Chili+Fountain+Square+Cincinnati+OH&query_place_id=ChIJP4v6xdGxQYgRwWx5eTtNDbs"},
-
-  {name:"Potbelly", cat:"sandwiches", walk:4, cuisine:"Sandwiches", price:"$", note:"Assembly-line fast, familiar menu.", url:"https://www.google.com/maps/search/?api=1&query=Potbelly+Fountain+Square+Cincinnati+OH&query_place_id=ChIJCVThnVCxQYgR3Tl5GwrObXQ"},
-  {name:"Subway (Vine St)", cat:"sandwiches", walk:3, cuisine:"Sandwiches", price:"$", note:"Closest location to the hotel. Closes 5pm, closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Subway+Vine+St+Cincinnati+OH&query_place_id=ChIJK5arSVCxQYgRN-cbZwG3108"},
-  {name:"Red Fox Grill", cat:"sandwiches", walk:6, cuisine:"Sandwiches · Cincinnati Institution", price:"$", note:"65-year-old downtown counter spot, known for the double-decker sandwich. Closes 2:15pm, closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Red+Fox+Grill+Cincinnati+OH&query_place_id=ChIJ-4Kw11uxQYgRK9q58Jw9GWQ"},
-
-  {name:"Currito", cat:"bowls", walk:2, cuisine:"Build-Your-Own Bowls", price:"$$", note:"Grain-and-greens bowls, very close to the hotel. Weekdays only, closes 3pm.", url:"https://www.google.com/maps/search/?api=1&query=Currito+Downtown+Cincinnati+OH&query_place_id=ChIJG901ZVqxQYgRVtdkj6_Yd90"},
-
-  {name:"Unexpected Burgers &amp; Bourbon", cat:"burgers", walk:4, cuisine:"Gourmet Burgers · Hotel Bar", price:"$$", note:"Inside the Kinley Hotel — has table service, but it's a casual hotel bar-and-burger spot that turns tables quickly. Closed 11am\u20134pm daily (breakfast/dinner only), so only works if your break lands in the dinner window.", url:"https://www.google.com/maps/search/?api=1&query=Unexpected+Burgers+and+Bourbon+Cincinnati+OH&query_place_id=ChIJ-TC7LVGxQYgRxm0bLressfM"},
-  {name:"BRU Burger Bar", cat:"burgers", walk:4, cuisine:"Gourmet Burgers", price:"$$", note:"Full table service, but it's a casual burger-and-beer spot — faster turnaround than a typical sit-down restaurant if you order right away.", url:"https://www.google.com/maps/search/?api=1&query=BRU+Burger+Bar+Cincinnati+OH&query_place_id=ChIJ0_x2u1CxQYgRlq61dNgZ_Bc"},
-  {name:"Milkman", cat:"burgers", walk:9, cuisine:"Smashburgers &amp; Shakes", price:"$$", note:"True counter-order smashburgers — order at the register, no server. A bit further out than most of this list, so only if your break has room.", url:"https://www.google.com/maps/search/?api=1&query=Milkman+Cincinnati+OH&query_place_id=ChIJr2nEfjaxQYgR67zP7wlAgo8"},
-
-  {name:"Mad Anthony's", cat:"pizza", walk:8, cuisine:"New Haven-Style Pizza", price:"$", note:"Table service, but pizzerias generally move fast — good if the group wants a real pizza sit-down without the full-restaurant pace.", url:"https://www.google.com/maps/search/?api=1&query=Mad+Anthony%27s+8th+Street+Cincinnati+OH&query_place_id=ChIJ2R3Aaf2xQYgRi4BkHLnVgGw"},
-  {name:"Trecento", cat:"pizza", walk:7, cuisine:"Casual Italian &amp; Pizza", price:"$$", note:"Casual Italian spot with wood-fired pizza — quicker pace than a full-course Italian restaurant. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Trecento+Cincinnati+OH&query_place_id=ChIJ54cXIACxQYgRi1We3fv0P7g"},
-
-  {name:"Green District Salads", cat:"salads", walk:4, cuisine:"Salads &amp; Grain Bowls", price:"$", note:"Build-your-own, fast. Weekdays only, closes 4pm.", url:"https://www.google.com/maps/search/?api=1&query=Green+District+Salads+Fountain+Square+Cincinnati+OH&query_place_id=ChIJDZHhY6GxQYgR4xf3x_kN4Uo"},
-
-  {name:"Mazunte Centro", cat:"mexican", walk:7, cuisine:"Mexican · Tacos", price:"$", note:"Oaxacan-style tacos, quick counter order.", url:"https://www.google.com/maps/search/?api=1&query=Mazunte+Centro+Cincinnati+OH&query_place_id=ChIJde5FzvSxQYgR2vJjwf92sNE"},
-  {name:"Chipotle Mexican Grill", cat:"mexican", walk:2, cuisine:"Mexican · Counter Service", price:"$", note:"Closest option to the hotel, right on Fountain Square — but reviews flag long lines and slow orders at peak lunch, so budget extra time or skip if it's crowded.", url:"https://www.google.com/maps/search/?api=1&query=Chipotle+Fountain+Square+Cincinnati+OH&query_place_id=ChIJAQAAkVCxQYgRzh0XI3VgAEU"},
-
-  {name:"Halal Food Inc", cat:"mediterranean", walk:8, cuisine:"Gyro · Shawarma · Falafel", price:"$$", note:"Widely regarded as some of the best gyro/shawarma downtown, made fresh to order. Go before 11am on weekdays — lines get long. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Halal+Food+Inc+Court+St+Cincinnati+OH&query_place_id=ChIJbclaGFmxQYgRsgTqmaxp_QU"},
-
-  {name:"On the Rhine Eatery", cat:"foodhall", walk:8, cuisine:"Food Hall — BBQ, burgers, Asian street food, coffee", price:"$$", note:"Upscale food court above the downtown Kroger — several independent counters (Nati Q barbecue, Queen City Burger Co., Dope! Asian Street Fare, a Starbucks) under one roof. Good if your group can't agree on one place; everyone splits up and orders separately.", url:"https://www.google.com/maps/search/?api=1&query=On+the+Rhine+Eatery+Cincinnati+OH&query_place_id=ChIJWYAVEDCxQYgRNpSmUkcXB-U"},
-
-  {name:"Shanghai on Elm", cat:"chinese", walk:5, cuisine:"Chinese", price:"$$", note:"Reviewers specifically call out fast service and quick food during the day. Note this one has table service, unlike most of this list \u2014 but reviews describe it as genuinely quick for a sit-down spot.", flag:"Lunch service 11am\u20132pm; closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Shanghai+on+Elm+Cincinnati+OH&query_place_id=ChIJSWAt1dmxQYgR18h5RNyMnYQ"},
+const LUNCH_DATA = [
+  {name:"Deeper Roots Coffee", cat:"coffee", walk:3, tag:"Coffee · Minimalist, Quality-Focused", price:"$", note:"Exceptional pour-overs in a calm, simple space — no frills, just good coffee. One of the closest options to the venue.", url:"https://www.google.com/maps/search/?api=1&query=Deeper+Roots+Coffee+Cincinnati+OH&query_place_id=ChIJFZhFoK2xQYgRsP1t5n7rw0k"},
+  {name:"The Kidd Coffee Company", cat:"coffee", walk:4, tag:"Coffee · Breakfast sandwiches", price:"$", note:"Inside the Cincinnatian Hotel. Closes 3pm.", url:"https://www.google.com/maps/search/?api=1&query=The+Kidd+Coffee+Company+Cincinnati+OH&query_place_id=ChIJ_XqUrd6xQYgR5afYriXUoKQ"},
+  {name:"Dunkin'", cat:"coffee", walk:6, tag:"Coffee · Donuts", price:"$", note:"Very short hours — closes noon Monday, 2pm Tue–Fri, closed weekends. Call ahead.", url:"https://www.google.com/maps/search/?api=1&query=Dunkin+Walnut+St+Cincinnati+OH&query_place_id=ChIJHy8kMfKxQYgRN1R5OZ0pUCc"},
+  {name:"Urbana Cafe", cat:"coffee", walk:6, tag:"Coffee · Pastries · Sandwiches", price:"$", note:"Right off Fountain Square, closes 5pm weekdays.", url:"https://www.google.com/maps/search/?api=1&query=Urbana+Cafe+Cincinnati+OH&query_place_id=ChIJnzedTlqxQYgRHHfcXRlfI3s"},
+  {name:"Lola's Coffee + Bar", cat:"coffee", walk:6, tag:"Coffee · Light bites", price:"$", note:"Calm spot a few blocks away.", url:"https://www.google.com/maps/search/?api=1&query=Lola%27s+Coffee+Bar+Cincinnati+OH&query_place_id=ChIJDQYHJFCxQYgRmc4Yw06NGj4"},
+  {name:"Starbucks (Walnut St)", cat:"coffee", walk:7, tag:"Coffee", price:"$", note:"Reliable standby, open 5am–7pm daily.", url:"https://www.google.com/maps/search/?api=1&query=Starbucks+Walnut+St+Cincinnati+OH&query_place_id=ChIJHdSGCVqxQYgRsurL7tJZkQI"},
+  {name:"Coffee Emporium", cat:"coffee", walk:10, tag:"Coffee · Pastries · Grab-and-Go", price:"$$", note:"Large, lively space with excellent pastries — a bit further out but consistently one of the highest-rated coffee shops downtown (4.7★, 2,100+ reviews).", url:"https://www.google.com/maps/search/?api=1&query=Coffee+Emporium+Central+Pkwy+Cincinnati+OH&query_place_id=ChIJRWuUX_2zQYgRDGuieqQ79I0"},
+  {name:"Paris Baguette", cat:"bakery", walk:4, tag:"Bakery · Cafe · Sandwiches", price:"$$", note:"Self-serve tray-and-tongs bakery counter — pastries, coffee, pre-made sandwiches, very fast.", url:"https://www.google.com/maps/search/?api=1&query=Paris+Baguette+Cincinnati+OH&query_place_id=ChIJJ9qxORaxQYgRS_FK_dsnvv8"},
+  {name:"Bagel Stop (Elm St)", cat:"bakery", walk:4, tag:"Bagels · Sandwiches", price:"$", note:"Counter-order bagels and sandwiches, right on Elm St. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Bagel+Stop+Elm+St+Cincinnati+OH&query_place_id=ChIJlRtl2VGxQYgRxW7TXAbZf_c"},
+  {name:"Graeter's Ice Cream", cat:"dessert", walk:6, tag:"Ice Cream · Cincinnati Institution", price:"$", note:"The famous French Pot ice cream — a fast treat if your break has room for something sweet.", url:"https://www.google.com/maps/search/?api=1&query=Graeter%27s+Ice+Cream+Walnut+St+Cincinnati+OH"},
+  {name:"CityBird Tenders", cat:"chicken", walk:5, tag:"Chicken Tenders", price:"$$", note:"Fast counter service on Fountain Square.", url:"https://www.google.com/maps/search/?api=1&query=CityBird+Tenders+Fountain+Square+Cincinnati+OH&query_place_id=ChIJ8U-5UBaxQYgRgrO4oY9Qh3Y"},
+  {name:"Skyline Chili", cat:"chili", walk:5, tag:"Cincinnati Chili", price:"$$", note:"The essential Cincinnati order — 3-way, coney, in and out fast.", url:"https://www.google.com/maps/search/?api=1&query=Skyline+Chili+Fountain+Square+Cincinnati+OH&query_place_id=ChIJP4v6xdGxQYgRwWx5eTtNDbs"},
+  {name:"Caffè Barista & Deli", cat:"sandwiches", walk:3, tag:"Deli · Sandwiches · Breakfast", price:"$", note:"A favorite among downtown office workers — excellent soups, hot sandwiches, breakfast all day, and genuinely fast. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Caffe+Barista+and+Deli+Cincinnati+OH&query_place_id=ChIJ7SFBG1KxQYgREeX0KhEuY9g"},
+  {name:"Sunshine Deli on Elm", cat:"sandwiches", walk:4, tag:"Deli · Korean-Fusion", price:"$", note:"Corner deli right on Elm St — sandwiches, soups, and Korean dishes. A true local favorite. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Sunshine+Deli+on+Elm+Cincinnati+OH&query_place_id=ChIJ83bAVVGxQYgRYk8vRlJIs-w"},
+  {name:"Izzy's — Elm Street", cat:"sandwiches", walk:4, tag:"Deli · Reubens", price:"$", note:"A genuine Cincinnati deli institution — the Reuben is the move. Closed Sat/Sun.", url:"https://www.google.com/maps/search/?api=1&query=Izzys+Elm+Street+Cincinnati+OH&query_place_id=ChIJd8lmAlSxQYgR3jFgva0JebU"},
+  {name:"Potbelly", cat:"sandwiches", walk:6, tag:"Sandwiches", price:"$", note:"Assembly-line fast, familiar menu.", url:"https://www.google.com/maps/search/?api=1&query=Potbelly+Fountain+Square+Cincinnati+OH&query_place_id=ChIJCVThnVCxQYgR3Tl5GwrObXQ"},
+  {name:"Silver Ladle Downtown", cat:"sandwiches", walk:8, tag:"Sandwiches · Soups · Salads", price:"$", note:"Order-at-the-counter spot — the Pick Two (soup/salad/half sandwich) is a local favorite. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Silver+Ladle+Downtown+Cincinnati+OH&query_place_id=ChIJQVfCC1qxQYgRVnMbeJinatg"},
+  {name:"Subway (Vine St)", cat:"sandwiches", walk:6, tag:"Sandwiches", price:"$", note:"Closes 5pm, closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Subway+Vine+St+Cincinnati+OH&query_place_id=ChIJK5arSVCxQYgRN-cbZwG3108"},
+  {name:"Red Fox Grill", cat:"sandwiches", walk:10, tag:"Sandwiches · Cincinnati Institution", price:"$", note:"65-year-old downtown counter spot, known for the double-decker sandwich. Closes 2:15pm, closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Red+Fox+Grill+Cincinnati+OH&query_place_id=ChIJ-4Kw11uxQYgRK9q58Jw9GWQ"},
+  {name:"Silverglades on 8th", cat:"sandwiches", walk:10, tag:"Deli · Famous Chicken Salad", price:"$", note:"Their chicken salad reportedly sells 800 lbs a week. A bit further out, but reviewers say it's worth it. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Silverglades+on+8th+Cincinnati+OH&query_place_id=ChIJjaEVCFmxQYgRX9LPKFSWBo4"},
+  {name:"Currito", cat:"bowls", walk:7, tag:"Build-Your-Own Bowls", price:"$$", note:"Grain-and-greens bowls. Weekdays only, closes 3pm.", url:"https://www.google.com/maps/search/?api=1&query=Currito+Downtown+Cincinnati+OH&query_place_id=ChIJG901ZVqxQYgRVtdkj6_Yd90"},
+  {name:"Plum Street Bar & Cafe", cat:"burgers", walk:2, tag:"Burgers · Bar & Grill", price:"$", note:"The closest option to the venue, full stop — about two minutes out the door. Table service, but it moves fast.", url:"https://www.google.com/maps/search/?api=1&query=Plum+Street+Bar+and+Cafe+Cincinnati+OH&query_place_id=ChIJ_QPiPFKxQYgRdjWkkCDvXGo"},
+  {name:"BRU Burger Bar", cat:"burgers", walk:6, tag:"Gourmet Burgers", price:"$$", note:"Table service but a fast-turning burger-and-beer spot.", url:"https://www.google.com/maps/search/?api=1&query=BRU+Burger+Bar+Cincinnati+OH&query_place_id=ChIJ0_x2u1CxQYgRlq61dNgZ_Bc"},
+  {name:"Milkman", cat:"burgers", walk:9, tag:"Smashburgers & Shakes", price:"$$", note:"True counter-order smashburgers — no server.", url:"https://www.google.com/maps/search/?api=1&query=Milkman+Cincinnati+OH&query_place_id=ChIJr2nEfjaxQYgR67zP7wlAgo8"},
+  {name:"Arnold's Bar & Grill", cat:"burgers", walk:10, tag:"Burgers · Historic Tavern", price:"$", note:"Cincinnati's oldest continuously-operating tavern (1861) — great burgers, leafy courtyard. Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Arnolds+Bar+and+Grill+Cincinnati+OH&query_place_id=ChIJTX-EuVmxQYgR4UFlhpkdyIk"},
+  {name:"Mad Anthony's", cat:"pizza", walk:8, tag:"New Haven-Style Pizza", price:"$", note:"Table service, but pizzerias generally move fast.", url:"https://www.google.com/maps/search/?api=1&query=Mad+Anthonys+8th+Street+Cincinnati+OH&query_place_id=ChIJ2R3Aaf2xQYgRi4BkHLnVgGw"},
+  {name:"Trecento", cat:"pizza", walk:10, tag:"Casual Italian & Pizza", price:"$$", note:"A bit of a walk from this venue specifically. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Trecento+Cincinnati+OH&query_place_id=ChIJ54cXIACxQYgRi1We3fv0P7g"},
+  {name:"Green District Salads", cat:"salads", walk:6, tag:"Salads & Grain Bowls", price:"$", note:"Build-your-own, fast. Weekdays only, closes 4pm.", url:"https://www.google.com/maps/search/?api=1&query=Green+District+Salads+Fountain+Square+Cincinnati+OH&query_place_id=ChIJDZHhY6GxQYgR4xf3x_kN4Uo"},
+  {name:"Mazunte Centro", cat:"mexican", walk:8, tag:"Mexican · Tacos", price:"$", note:"Oaxacan-style tacos, quick counter order.", url:"https://www.google.com/maps/search/?api=1&query=Mazunte+Centro+Cincinnati+OH&query_place_id=ChIJde5FzvSxQYgR2vJjwf92sNE"},
+  {name:"Chipotle Mexican Grill", cat:"mexican", walk:6, tag:"Mexican · Counter Service", price:"$", note:"Reviews flag long lines at peak lunch, so budget extra time or skip if crowded.", url:"https://www.google.com/maps/search/?api=1&query=Chipotle+Fountain+Square+Cincinnati+OH&query_place_id=ChIJAQAAkVCxQYgRzh0XI3VgAEU"},
+  {name:"Pata Roja Tacos", cat:"mexican", walk:9, tag:"Mexican · Tacos & Burritos", price:"$", note:"Scratch-made tacos and burritos, consistently praised for flavor. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Pata+Roja+Tacos+Cincinnati+OH&query_place_id=ChIJ408euOazQYgRV3tczRAxj94"},
+  {name:"Halal Food Inc", cat:"mediterranean", walk:9, tag:"Gyro · Shawarma · Falafel", price:"$$", note:"Widely regarded as some of the best gyro/shawarma downtown. Go before 11am on weekdays. Closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Halal+Food+Inc+Court+St+Cincinnati+OH&query_place_id=ChIJbclaGFmxQYgRsgTqmaxp_QU"},
+  {name:"On the Rhine Eatery", cat:"foodhall", walk:9, tag:"Food Hall — BBQ, burgers, Asian street food, coffee", price:"$$", note:"Upscale food court above the downtown Kroger — several independent counters under one roof.", url:"https://www.google.com/maps/search/?api=1&query=On+the+Rhine+Eatery+Cincinnati+OH&query_place_id=ChIJWYAVEDCxQYgRNpSmUkcXB-U"},
+  {name:"Atrium Food Market", cat:"foodhall", walk:9, tag:"Food Court — Breakfast & Lunch Counters", price:"$", note:"Office-building food court connected via skywalk. Closes 6pm, closed weekends.", url:"https://www.google.com/maps/search/?api=1&query=Atrium+Food+Market+Cincinnati+OH&query_place_id=ChIJ3-9PFUKxQYgRQc8m89lfhYo"},
+  {name:"Shanghai on Elm", cat:"chinese", walk:3, tag:"Chinese", price:"$$", note:"Reviewers call out fast service and quick food during the day — though it has table service, unlike most of this list.", flag:"Lunch service 11am–2pm; closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Shanghai+on+Elm+Cincinnati+OH&query_place_id=ChIJSWAt1dmxQYgR18h5RNyMnYQ"},
+  {name:"Harry & Shan Asian Cuisine", cat:"chinese", walk:8, tag:"Chinese · Asian", price:"$", note:"Family-run, fresh ingredients, excellent lunch specials around $12. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Harry+and+Shan+Asian+Cuisine+Cincinnati+OH&query_place_id=ChIJfQTthDixQYgR9vyPB3NAsxQ"},
 ];
+const LUNCH_LABELS = {chili:"Chili",chicken:"Chicken",sandwiches:"Sandwiches",bowls:"Bowls",burgers:"Burgers",pizza:"Pizza",salads:"Salads",mexican:"Mexican",mediterranean:"Mediterranean",foodhall:"Food Hall",chinese:"Chinese",bakery:"Bakery & Cafe",dessert:"Dessert",coffee:"Coffee & Cafe"};
+const LUNCH_ORDER = ["chili","chicken","sandwiches","bowls","burgers","pizza","salads","mexican","mediterranean","foodhall","chinese","bakery","dessert","coffee"];
 
-const CATEGORY_LABELS = {
-  hotel: "In the Hotel",
-  coffee: "Coffee &amp; Cafe",
-  bakery: "Bakery &amp; Cafe",
-  dessert: "Dessert",
-  chicken: "Chicken",
-  chili: "Chili",
-  sandwiches: "Sandwiches",
-  bowls: "Bowls",
-  burgers: "Burgers",
-  pizza: "Pizza",
-  salads: "Salads",
-  mexican: "Mexican",
-  mediterranean: "Mediterranean",
-  foodhall: "Food Hall",
-  chinese: "Chinese",
+const DINNER_DATA = [
+  {name:"Jeff Ruby's Steakhouse", cat:"steakhouse", walk:5, tag:"Steakhouse", price:"$$$$", note:"The classic Cincinnati power-dinner steakhouse — live music some nights.", url:"https://www.google.com/maps/search/?api=1&query=Jeff+Rubys+Steakhouse+Cincinnati+OH&query_place_id=ChIJg7HusgtNQIgRFwH06W5FXw8"},
+  {name:"Butcher and Barrel", cat:"steakhouse", walk:4, tag:"Argentinian Steakhouse", price:"$$$", note:"Empanadas, chimichurri, and a Parrillada platter for two.", url:"https://www.google.com/maps/search/?api=1&query=Butcher+and+Barrel+Cincinnati+OH&query_place_id=ChIJoYkTM1GxQYgRbsQIqy1lwRI"},
+  {name:"Prime Cincinnati", cat:"steakhouse", walk:7, tag:"Steakhouse", price:"$$$", note:"Solid, classic steakhouse — Prime beef only.", url:"https://www.google.com/maps/search/?api=1&query=Prime+Cincinnati+Steakhouse&query_place_id=ChIJ_cveDVqxQYgRctdx-9dO_8Q"},
+  {name:"Via Vite", cat:"italian", walk:5, tag:"Italian, overlooks Fountain Square", price:"$$", note:"Elevated Italian right on the square. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Via+Vite+Cincinnati+OH&query_place_id=ChIJe_ZsklCxQYgR22PBtItVLjc"},
+  {name:"Sotto", cat:"italian", walk:7, tag:"Italian", price:"$$$", note:"Romantic, candlelit, underground — one of the most-loved rooms downtown.", url:"https://www.google.com/maps/search/?api=1&query=Sotto+Cincinnati+OH&query_place_id=ChIJ7UnGBFqxQYgRoAuv7FBnRSU"},
+  {name:"Rosie's Italian", cat:"italian", walk:11, tag:"Italian", price:"$$", note:"Just past the 10-minute mark, but a big lively room with generous portions.", url:"https://www.google.com/maps/search/?api=1&query=Rosies+Italian+Cincinnati+OH&query_place_id=ChIJPU0vc1mxQYgRfGIIYO02Oao"},
+  {name:"Boca", cat:"french", walk:7, tag:"French Fine Dining", price:"$$$$", note:"Widely called the most special-occasion restaurant downtown. Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Boca+Restaurant+Cincinnati+OH&query_place_id=ChIJn4miDlqxQYgRFPVde0kNKBU"},
+  {name:"Salazar Cincinnati", cat:"bistro", walk:3, tag:"Chef-Driven Contemporary American", price:"$$$", note:"The closest fine-dining option to the venue, and one of the most acclaimed restaurants in the city. Closed Sundays.", url:"https://www.google.com/maps/search/?api=1&query=Salazar+Cincinnati+OH&query_place_id=ChIJM2yBxP2zQYgRUr_I471-HLA"},
+  {name:"The 1931", cat:"bistro", walk:4, tag:"American · Historic Dining Room", price:"$$", note:"Inside the Hilton Netherland Plaza — historic Art Deco dining room.", url:"https://www.google.com/maps/search/?api=1&query=The+1931+Cincinnati+OH&query_place_id=ChIJ45vI-FCxQYgRcEefS6S6D7k"},
+  {name:"The Davidson", cat:"bistro", walk:5, tag:"French · Italian · American", price:"$$", note:"Stylish, warm room, a kitchen service window you can peek into.", url:"https://www.google.com/maps/search/?api=1&query=The+Davidson+Cincinnati+OH&query_place_id=ChIJS2nNPmuxQYgRhkzDlwBJzFA"},
+  {name:"D. Burnham's", cat:"bistro", walk:7, tag:"American, inside a Marriott", price:"$$$", note:"Hotel restaurant that outperforms expectations.", url:"https://www.google.com/maps/search/?api=1&query=D+Burnhams+Cincinnati+OH&query_place_id=ChIJTZ8ag1qxQYgRREV9jYw29yM"},
+  {name:"Nicholson's Fine Food & Whiskey", cat:"bistro", walk:7, tag:"Gastropub · Whiskey Bar", price:"$$", note:"Scottish-leaning gastropub with an extensive whiskey list.", url:"https://www.google.com/maps/search/?api=1&query=Nicholsons+Fine+Food+and+Whiskey+Cincinnati+OH&query_place_id=ChIJt-5Dq1CxQYgRdum1akpW7h8"},
+  {name:"Court Street Kitchen", cat:"seafood", walk:8, tag:"Seafood · Italian Fusion", price:"$$", note:"Sophisticated but not stuffy. One of the highest-rated restaurants on this list (4.8★).", url:"https://www.google.com/maps/search/?api=1&query=Court+Street+Kitchen+Cincinnati+OH&query_place_id=ChIJUX-UCwCxQYgRDiMvnYX-Vpw"},
+  {name:"Marigold", cat:"britishindian", walk:4, tag:"British-Indian Fusion", price:"$$", note:"Lamb ribs and rotating special pies are the standouts.", url:"https://www.google.com/maps/search/?api=1&query=Marigold+Cincinnati+OH&query_place_id=ChIJL00nfO6xQYgR0spu4RaRrSY"},
+  {name:"Sudova", cat:"easterneuropean", walk:7, tag:"Eastern European (Ukrainian/Russian)", price:"$$", note:"A genuine standout if the group wants something different. Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Sudova+Eastern+European+Kitchen+Cincinnati+OH&query_place_id=ChIJee4YOduxQYgRY-CH7EgLNLQ"},
+  {name:"Chef Jose Salazar's Mita's", cat:"shareable", walk:3, tag:"Spanish Tapas", price:"$$$", note:"The most purpose-built tapas menu on this list.", url:"https://www.google.com/maps/search/?api=1&query=Mitas+Restaurant+Cincinnati+OH&query_place_id=ChIJTzanAFGxQYgRRlDI8p3yeJo"},
+  {name:"Frankie's Sips & Savories", cat:"shareable", walk:6, tag:"Mediterranean Mezze", price:"$$", note:"One of the highest-rated restaurants near this venue. Book ahead.", url:"https://www.google.com/maps/search/?api=1&query=Frankies+Sips+and+Savories+Cincinnati+OH&query_place_id=ChIJ5z5-vp6xQYgRhhe1Mp0hdck"},
+  {name:"Mid-City Restaurant", cat:"shareable", walk:10, tag:"Shareable, Asian-leaning influences", price:"$$", note:"Retro mid-century atmosphere, small plates. Closed Sun/Mon/Tue.", url:"https://www.google.com/maps/search/?api=1&query=Mid+City+Restaurant+Cincinnati+OH&query_place_id=ChIJ8VFDFICxQYgRh7MrFvcXNQU"},
+  {name:"Zaha Mediterranean Kitchen", cat:"shareable", walk:10, tag:"Mediterranean Mezze", price:"$", note:"More casual than the others here, and the cheapest option on this list.", url:"https://www.google.com/maps/search/?api=1&query=Zaha+Mediterranean+Kitchen+Cincinnati+OH&query_place_id=ChIJHVmNUwCxQYgRHM7pjMZ5eI0"},
+];
+const DINNER_LABELS = {steakhouse:"Steakhouse",italian:"Italian",french:"French",bistro:"Contemporary & Bistro",seafood:"Seafood & Fusion",britishindian:"British-Indian",easterneuropean:"Eastern European",shareable:"Shareable & Tapas"};
+const DINNER_ORDER = ["steakhouse","italian","french","bistro","seafood","britishindian","easterneuropean","shareable"];
+
+const NIGHTCAP_DATA = [
+  {name:"The Härth Room", cat:"jazz", walk:4, tag:"Live Jazz · Craft Cocktails", price:"$$", note:"Surprisingly close to the venue — live jazz most nights, excellent cocktails.", url:"https://www.google.com/maps/search/?api=1&query=The+Harth+Room+Cincinnati+OH&query_place_id=ChIJbzFbz1GxQYgRMD--ZxiWQoI"},
+  {name:"Nostalgia Wine & Jazz Lounge", cat:"jazz", walk:15, tag:"Live Jazz & Spoken Word", price:"$$", note:"Small, intimate, elevated. Reservations recommended.", flag:"Closed Mon/Tue.", url:"https://www.google.com/maps/search/?api=1&query=Nostalgia+Wine+and+Jazz+Lounge+Cincinnati+OH&query_place_id=ChIJJw7PdRyzQYgRfHTs9yVuKUc"},
+  {name:"Shires' Rooftop", cat:"rooftop", walk:6, tag:"Skyline View · Full Menu", price:"$$", note:"The most restaurant-like of this list — full food menu, open till 10–11pm.", url:"https://www.google.com/maps/search/?api=1&query=Shires+Rooftop+Cincinnati+OH&query_place_id=ChIJdYMlEVCxQYgReJXtCumJxaQ"},
+  {name:"The Chase Rooftop Bar", cat:"rooftop", walk:9, tag:"Skyline & River View", price:"$$", note:"Atop the new Moxy hotel, good happy hour 4–6pm weekdays.", flag:"Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=The+Chase+Rooftop+Bar+Cincinnati+OH&query_place_id=ChIJn19lMEGxQYgRxYDobYzmwHA"},
+  {name:"AC Upper Deck", cat:"rooftop", walk:11, tag:"River & Stadium View", price:"$$", note:"String lights, dual view of downtown and the river/stadium.", flag:"Closed Sun/Mon. Reports of closing early despite posted hours — call ahead.", url:"https://www.google.com/maps/search/?api=1&query=AC+Upper+Deck+Cincinnati+OH&query_place_id=ChIJVVWV3kSxQYgRPQkCwdf-poI"},
+  {name:"Top of the Park at The Phelps", cat:"rooftop", walk:14, tag:"Skyline View · Live Music", price:"$$", note:"Fire pits, heaters, live music most evenings. A longer walk from this venue.", flag:"Closed Mondays.", url:"https://www.google.com/maps/search/?api=1&query=Top+of+the+Park+at+The+Phelps+Cincinnati+OH&query_place_id=ChIJD0PHR1yxQYgR5vIav1hbyq4"},
+  {name:"Vista at Lytle Park", cat:"rooftop", walk:15, tag:"Park & Skyline View", price:"$$", note:"Rooftop at The Lytle Park Hotel. The farthest option on this list.", url:"https://www.google.com/maps/search/?api=1&query=Vista+at+Lytle+Park+Cincinnati+OH&query_place_id=ChIJa6kT0PGxQYgR8sZlNnzo1zg"},
+  {name:"Prim", cat:"cocktail", walk:4, tag:"Vintage Lounge · Craft Cocktails", price:"$$", note:"Cozy, antique-filled cocktail lounge.", flag:"Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Prim+Cocktail+Lounge+Cincinnati+OH&query_place_id=ChIJp1DXWRGxQYgRy-AQsj7KZDU"},
+  {name:"Igby's", cat:"cocktail", walk:7, tag:"Dark, Candle-Lit Cocktail Bar", price:"$$", note:"Wood walls, candlelight, velvet booths. Large patio too.", url:"https://www.google.com/maps/search/?api=1&query=Igbys+Cincinnati+OH&query_place_id=ChIJ0ZPPGlqxQYgRI7ykv57WG0c"},
+  {name:"The Righteous Room", cat:"cocktail", walk:7, tag:"Classic Cocktail Bar", price:"$$", note:"Laid-back upscale lounge, open till 2:30am most nights.", url:"https://www.google.com/maps/search/?api=1&query=The+Righteous+Room+Cincinnati+OH&query_place_id=ChIJv1xTUlexQYgRPqzMvc0KhiE"},
+  {name:"Pilar", cat:"cocktail", walk:9, tag:"Hemingway-Themed Cocktails", price:"$", note:"Tropical decor, imaginative cocktails. Live music Fridays.", url:"https://www.google.com/maps/search/?api=1&query=Pilar+Bar+Cincinnati+OH&query_place_id=ChIJESzPCEaxQYgRJ4J814YezYc"},
+  {name:"Afterlife bar", cat:"cocktail", walk:9, tag:"Asian-Inspired Tea Cocktails", price:"$", note:"A genuinely unique concept — tea-based cocktails, even a ramen-flavored one.", url:"https://www.google.com/maps/search/?api=1&query=Afterlife+Bar+Cincinnati+OH&query_place_id=ChIJkQUzNACxQYgR93D0X7lQHs4"},
+  {name:"Cobblestone OTR", cat:"cocktail", walk:9, tag:"Affordable Craft Cocktails", price:"$", note:"Creative mixology at genuinely reasonable prices.", url:"https://www.google.com/maps/search/?api=1&query=Cobblestone+OTR+Cincinnati+OH&query_place_id=ChIJ610Mn62xQYgRgkRtYhGrvDM"},
+  {name:"Arnold's Bar & Grill", cat:"cocktail", walk:10, tag:"Historic Tavern Since 1861", price:"$", note:"Cincinnati's oldest continuously-operating tavern.", flag:"Closed Sun/Mon.", url:"https://www.google.com/maps/search/?api=1&query=Arnolds+Bar+and+Grill+Cincinnati+OH&query_place_id=ChIJTX-EuVmxQYgR4UFlhpkdyIk"},
+  {name:"Sundry and Vice", cat:"cocktail", walk:11, tag:"Historic Building · Speakeasy Aesthetic", price:"$$", note:"Housed in a 100+ year old former druggist's shop.", url:"https://www.google.com/maps/search/?api=1&query=Sundry+and+Vice+Cincinnati+OH&query_place_id=ChIJ3Rf-8f2zQYgRAqjgxWpAlSM"},
+  {name:"Longfellow", cat:"cocktail", walk:13, tag:"Repeat \"Best Bar in Cincinnati\"", price:"$$", note:"Wins the city's award most years — inventive cocktails.", url:"https://www.google.com/maps/search/?api=1&query=Longfellow+Bar+Cincinnati+OH&query_place_id=ChIJqwohRP2zQYgR9VBdMJa-6bg"},
+  {name:"Low Spark", cat:"cocktail", walk:13, tag:"Cozy Neighborhood Bar · Aquarium", price:"$$", note:"Low lighting, a fish tank centerpiece.", url:"https://www.google.com/maps/search/?api=1&query=Low+Spark+Cincinnati+OH&query_place_id=ChIJf3I7w_2zQYgRYoanAw9Ibtk"},
+  {name:"1215 Wine Bar & Coffee Lab", cat:"wine", walk:11, tag:"Wine Bar & Coffee Hybrid", price:"$$", note:"Huge wine selection and excellent pour-over coffee.", url:"https://www.google.com/maps/search/?api=1&query=1215+Wine+Bar+and+Coffee+Lab+Cincinnati+OH&query_place_id=ChIJDxnrh_2zQYgRUvIgDw8Z_lM"},
+  {name:"Revel OTR Urban Winery", cat:"wine", walk:11, tag:"Actual Working Urban Winery", price:"$$", note:"Wine fermented and bottled on site.", flag:"Closed Mondays.", url:"https://www.google.com/maps/search/?api=1&query=Revel+OTR+Urban+Winery+Cincinnati+OH&query_place_id=ChIJG8nq41exQYgRxW0AXu8pgUo"},
+  {name:"Safi Wine Bar", cat:"wine", walk:13, tag:"Cozy \"Living Room\" Wine Bar", price:"$$", note:"$2 oysters plus half-price wine on Sundays.", flag:"Closed Mon/Tue.", url:"https://www.google.com/maps/search/?api=1&query=Safi+Wine+Bar+Cincinnati+OH&query_place_id=ChIJgSyzxP2zQYgRl2oHnqEhwjc"},
+  {name:"HART & CRU", cat:"wine", walk:15, tag:"Elevated Wine Bar & Bottle Shop", price:"$$$", note:"The highest-rated bar on this whole list (4.9★). The farthest option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=Hart+and+Cru+Cincinnati+OH&query_place_id=ChIJq6o-OP6zQYgR1krQ2OfoKSY"},
+  {name:"Ghost Baby", cat:"underground", walk:12, tag:"170-Year-Old Lagering Tunnels", price:"$$", note:"The most theatrical spot on this whole list — 19th-century beer-lagering tunnels, four stories underground.", flag:"Closed Sun/Mon. Reservation strongly recommended.", url:"https://www.google.com/maps/search/?api=1&query=Ghost+Baby+Cincinnati+OH&query_place_id=ChIJ9zyc0tuzQYgRmnjD1EFPDmc"},
+];
+const NIGHTCAP_LABELS = {rooftop:"Rooftop",cocktail:"Cocktail Lounge",wine:"Wine Bar",underground:"Underground & Speakeasy",jazz:"Jazz & Live Music"};
+const NIGHTCAP_ORDER = ["rooftop","cocktail","wine","underground","jazz"];
+
+const HOTEL_DATA = [
+  {name:"Hyatt Regency Cincinnati", cat:"skywalk", walk:2, rating:"4.3★ (3,396)", tag:"Skywalk-Connected · Indoor Pool", price:"$$$", note:"The only hotel directly connected to the venue — an enclosed, indoor skywalk on level 2 takes you straight into the convention center without going outside. Check-in can get busy during convention rush hours.", url:"https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Cincinnati+OH&query_place_id=ChIJD-U8n1GxQYgRVyclSOG4bwg"},
+  {name:"Hilton Cincinnati Netherland Plaza", cat:"luxury", walk:4, rating:"4.0★ (5,355)", tag:"National Historic Landmark · Art Deco", price:"$$$", note:"A genuine architectural landmark. Home to The 1931 restaurant.", url:"https://www.google.com/maps/search/?api=1&query=Hilton+Cincinnati+Netherland+Plaza&query_place_id=ChIJ45vI-FCxQYgRfjXo0NC2rVc"},
+  {name:"The Cincinnatian Hotel, Curio Collection by Hilton", cat:"luxury", walk:4, rating:"4.0★ (2,229)", tag:"Historic (1882) · Boutique Luxury", price:"$$$", note:"Beautifully restored 1882 building, home to Mavericks bar.", url:"https://www.google.com/maps/search/?api=1&query=The+Cincinnatian+Hotel+Cincinnati+OH&query_place_id=ChIJEe1kauexQYgRoyhcms_XlTs"},
+  {name:"21c Museum Hotel Cincinnati", cat:"luxury", walk:6, rating:"4.4★ (2,800)", tag:"Contemporary Art Museum + Hotel", price:"$$$", note:"A functioning art museum built into the hotel, open 24 hours to guests.", url:"https://www.google.com/maps/search/?api=1&query=21c+Museum+Hotel+Cincinnati+OH&query_place_id=ChIJJU9HqVCxQYgRlu5WzWAGe70"},
+  {name:"Cincinnati's Fidelity Hotel", cat:"luxury", walk:9, rating:"4.9★ (137)", tag:"Brand New (opened mid-2026)", price:"$$$", note:"The highest-rated hotel on this entire list. A bit further out than the others in this category.", url:"https://www.google.com/maps/search/?api=1&query=Cincinnatis+Fidelity+Hotel&query_place_id=ChIJHTg5fMexQYgRkFHVN-ebEQ8"},
+  {name:"Kinley Cincinnati Downtown, a Tribute Portfolio Hotel", cat:"boutique", walk:4, rating:"4.2★ (335)", tag:"Stylish, Modern Design", price:"$$", note:"Sleek rooms, home to Unexpected Burgers & Bourbon. Rooms run small.", url:"https://www.google.com/maps/search/?api=1&query=Kinley+Cincinnati+Downtown&query_place_id=ChIJ9wgdMlGxQYgRe-mp4epfRN0"},
+  {name:"Moxy Cincinnati Downtown", cat:"boutique", walk:9, rating:"4.3★ (128)", tag:"Trendy, Rooftop Bar", price:"$$", note:"Quirky design, popular rooftop bar. Rooms run small and basic.", url:"https://www.google.com/maps/search/?api=1&query=Moxy+Cincinnati+Downtown&query_place_id=ChIJ-x6tgqmxQYgRUbX8oCPuM_U"},
+  {name:"voco the Clair Cincinnati Downtown by IHG", cat:"boutique", walk:12, rating:"4.3★ (781)", tag:"Modern, Sustainability-Focused", price:"$$", note:"The farthest boutique option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=voco+the+Clair+Cincinnati+Downtown&query_place_id=ChIJ53V6N1mxQYgRu_zXImmixUU"},
+  {name:"The Westin Cincinnati", cat:"business", walk:6, rating:"4.1★ (3,281)", tag:"Right on Fountain Square", price:"$$", note:"Can't beat the location. Lobby is on the 2nd floor, which some find confusing at first.", url:"https://www.google.com/maps/search/?api=1&query=The+Westin+Cincinnati&query_place_id=ChIJNQ_siVCxQYgRjtCcHatrBZI"},
+  {name:"Renaissance Cincinnati Downtown Hotel", cat:"business", walk:7, rating:"4.3★ (1,787)", tag:"Historic, Popular for Events", price:"$$", note:"Beautiful historic lobby, frequently praised staff.", url:"https://www.google.com/maps/search/?api=1&query=Renaissance+Cincinnati+Downtown+Hotel&query_place_id=ChIJQVpMg1qxQYgRIBt4QL6QIZM"},
+  {name:"Hampton Inn & Suites Cincinnati-Downtown", cat:"business", walk:5, rating:"4.0★ (1,282)", tag:"Reliable Mid-Range, Free Breakfast", price:"$$", note:"Consistently good value, friendly staff.", url:"https://www.google.com/maps/search/?api=1&query=Hampton+Inn+and+Suites+Cincinnati+Downtown&query_place_id=ChIJvUefz1CxQYgRM26M-1vXeXk"},
+  {name:"Courtyard by Marriott Cincinnati Downtown", cat:"business", walk:6, rating:"4.2★ (400)", tag:"Standard Business Hotel", price:"$$", note:"Clean, well-maintained. Historic bank vault visible near the fitness center.", url:"https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJQ_wu3yGxQYgR2xl-OnlAVZs"},
+  {name:"TownePlace Suites by Marriott Cincinnati Downtown", cat:"extended", walk:4, rating:"4.3★ (386)", tag:"Extended Stay · Kitchenette", price:"$$", note:"Close to the venue despite being an extended-stay property. Valet-only parking.", url:"https://www.google.com/maps/search/?api=1&query=TownePlace+Suites+by+Marriott+Cincinnati+Downtown&query_place_id=ChIJWZ5yrfyxQYgRztiCVZcq3Fw"},
+  {name:"Homewood Suites by Hilton Cincinnati-Downtown", cat:"extended", walk:5, rating:"4.0★ (917)", tag:"Extended Stay · Full Kitchen", price:"$$", note:"Full kitchen with stovetop, good for longer stays.", url:"https://www.google.com/maps/search/?api=1&query=Homewood+Suites+by+Hilton+Cincinnati+Downtown&query_place_id=ChIJqx1ExVCxQYgRRKPSZYeQsgY"},
+  {name:"Residence Inn by Marriott Cincinnati Downtown/The Phelps", cat:"extended", walk:14, rating:"4.5★ (1,142)", tag:"Extended Stay · Rooftop Bar", price:"$$", note:"One of the best-reviewed hotels on this list. The farthest option from this venue.", url:"https://www.google.com/maps/search/?api=1&query=Residence+Inn+by+Marriott+Cincinnati+Downtown+The+Phelps&query_place_id=ChIJU93XSFyxQYgRBgcnTIMg2Oo"},
+];
+const HOTEL_LABELS = {skywalk:"Skywalk-Connected",luxury:"Luxury & Historic",boutique:"Upscale Boutique",business:"Business Hotels",extended:"Extended Stay & Suites"};
+const HOTEL_ORDER = ["skywalk","luxury","boutique","business","extended"];
+
+/* ========================= PAGE CONFIG ========================= */
+const PAGES = {
+  lunch: {
+    title: "The First Financial Break",
+    subhead: "Counter-service lunch options near the convention center — formerly Duke Energy Convention Center, renamed First Financial Center in Feb. 2026.",
+    lead: "Every spot below is counter-service (a few flagged exceptions move fast anyway). Sorted fastest walk first within each category.",
+    data: LUNCH_DATA, labels: LUNCH_LABELS, order: LUNCH_ORDER,
+    shareTitle: "THE FIRST FINANCIAL BREAK — Lunch Guide"
+  },
+  dinner: {
+    title: "The First Financial Evening",
+    subhead: "Fine dining within about a 10-minute walk of the convention center. Reservations recommended for the busy ones.",
+    lead: "Sorted closest-first within each category.",
+    data: DINNER_DATA, labels: DINNER_LABELS, order: DINNER_ORDER,
+    shareTitle: "THE FIRST FINANCIAL EVENING — Fine Dining Guide"
+  },
+  nightcap: {
+    title: "The First Financial Nightcap",
+    subhead: "Rooftop views, cocktail dens, wine bars, and one genuine speakeasy — all within about a 15-minute walk.",
+    lead: "Sorted closest-first within each category. Every spot here earns its place for a specific reason.",
+    data: NIGHTCAP_DATA, labels: NIGHTCAP_LABELS, order: NIGHTCAP_ORDER,
+    shareTitle: "THE FIRST FINANCIAL NIGHTCAP — Bar Guide"
+  },
+  hotel: {
+    title: "The First Financial Stay",
+    subhead: "Where to book — all within about a 15-minute walk. One of them connects to the venue directly, indoors.",
+    lead: "Sorted closest-first within each category. One hotel connects directly to the venue indoors — everything else is a normal outdoor walk.",
+    data: HOTEL_DATA, labels: HOTEL_LABELS, order: HOTEL_ORDER,
+    shareTitle: "THE FIRST FINANCIAL STAY — Hotel Guide"
+  }
 };
-const ORDER = ["hotel","chili","chicken","sandwiches","bowls","burgers","pizza","salads","mexican","mediterranean","foodhall","chinese","bakery","dessert","coffee"];
 
-function render(filter){
+let currentPage = 'lunch';
+let currentFilter = 'all';
+
+function renderFilters(){
+  const page = PAGES[currentPage];
+  const row = document.getElementById('filterRow');
+  row.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'filter' + (currentFilter === 'all' ? ' active' : '');
+  allBtn.textContent = 'All';
+  allBtn.onclick = () => { currentFilter = 'all'; renderFilters(); renderCards(); };
+  row.appendChild(allBtn);
+  page.order.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter' + (currentFilter === cat ? ' active' : '');
+    btn.textContent = page.labels[cat];
+    btn.onclick = () => { currentFilter = cat; renderFilters(); renderCards(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderCards(){
+  const page = PAGES[currentPage];
   const main = document.getElementById('main');
   main.innerHTML = '';
 
   const lead = document.createElement('p');
   lead.className = 'lead';
-  lead.textContent = "Every spot below is counter-service — order, grab a seat or take it to go, and head back. Sorted fastest walk first within each category.";
+  lead.textContent = page.lead;
   main.appendChild(lead);
 
-  ORDER.forEach(cat=>{
-    if(filter !== 'all' && filter !== cat) return;
-    const items = DATA.filter(d=>d.cat===cat).sort((a,b)=>a.walk-b.walk);
+  page.order.forEach(cat => {
+    if(currentFilter !== 'all' && currentFilter !== cat) return;
+    const items = page.data.filter(d => d.cat === cat).sort((a,b) => a.walk - b.walk);
     if(!items.length) return;
 
     const sectionTitle = document.createElement('div');
     sectionTitle.className = 'section-title';
-    sectionTitle.innerHTML = `<h2>${CATEGORY_LABELS[cat]}</h2><div class="rule"></div>`;
+    sectionTitle.innerHTML = `<h2>${page.labels[cat]}</h2><div class="rule"></div>`;
     main.appendChild(sectionTitle);
 
     const grid = document.createElement('div');
     grid.className = 'grid';
-    items.forEach(d=>{
+    items.forEach(d => {
       const card = document.createElement('div');
       card.className = 'card';
+      const ratingTag = d.rating ? `${d.rating}<span class="sep">·</span>` : '';
       card.innerHTML = `
         <div class="badge">
-          <div class="num">${d.walk === 0 ? '0' : d.walk}</div>
-          <div class="lbl">${d.walk === 0 ? 'in hotel' : 'min walk'}</div>
+          <div class="num">${d.walk}</div>
+          <div class="lbl">min walk</div>
         </div>
         <div class="card-body">
           <h3>${d.name}</h3>
-          <div class="tags">${d.cuisine}<span class="sep">·</span>${d.price}</div>
+          <div class="tags">${ratingTag}${d.tag}<span class="sep">·</span>${d.price}</div>
           <p class="note">${d.note}</p>
+          ${d.flag ? `<span class="flag">${d.flag}</span>` : ''}
         </div>
         <a class="maplink" href="${d.url}" target="_blank" rel="noopener">Open in Maps</a>
       `;
@@ -378,24 +383,33 @@ function render(filter){
   });
 }
 
-document.querySelectorAll('.filter').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    render(btn.dataset.filter);
-  });
+function switchPage(pageKey){
+  currentPage = pageKey;
+  currentFilter = 'all';
+  const page = PAGES[pageKey];
+  document.getElementById('pageTitle').textContent = page.title;
+  document.getElementById('pageSubhead').textContent = page.subhead;
+  document.querySelectorAll('.pagetab').forEach(b => b.classList.toggle('active', b.dataset.page === pageKey));
+  renderFilters();
+  renderCards();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.pagetab').forEach(btn => {
+  btn.addEventListener('click', () => switchPage(btn.dataset.page));
 });
 
-document.getElementById('shareBtn').addEventListener('click', async ()=>{
-  const activeFilter = document.querySelector('.filter.active').dataset.filter;
-  const items = DATA.filter(d=> activeFilter==='all' || d.cat===activeFilter).sort((a,b)=>a.walk-b.walk);
-  let text = "THE NETHERLAND BREAK — Lunch Guide (counter-service only)\nHilton Cincinnati Netherland Plaza, 35 W 5th St\n\n";
-  ORDER.forEach(cat=>{
-    const group = items.filter(d=>d.cat===cat);
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const page = PAGES[currentPage];
+  const items = page.data.filter(d => currentFilter === 'all' || d.cat === currentFilter).sort((a,b) => a.walk - b.walk);
+  let text = `${page.shareTitle}\nFirst Financial Center (formerly Duke Energy Convention Center), 525 Elm St\n\n`;
+  page.order.forEach(cat => {
+    const group = items.filter(d => d.cat === cat);
     if(!group.length) return;
-    text += `${CATEGORY_LABELS[cat].replace('&amp;','&')}\n`;
-    group.forEach(d=>{
-      text += `  • ${d.name} — ${d.walk} min walk — ${d.cuisine}\n`;
+    text += `${page.labels[cat]}\n`;
+    group.forEach(d => {
+      const ratingPart = d.rating ? ` — ${d.rating}` : '';
+      text += `  • ${d.name} — ${d.walk} min walk${ratingPart} — ${d.tag}\n`;
     });
     text += "\n";
   });
@@ -407,10 +421,11 @@ document.getElementById('shareBtn').addEventListener('click', async ()=>{
   }catch(e){
     note.textContent = "Couldn't copy automatically — select and copy the list manually.";
   }
-  setTimeout(()=>{ note.textContent = ''; }, 4000);
+  setTimeout(() => { note.textContent = ''; }, 4000);
 });
 
-render('all');
+renderFilters();
+renderCards();
 </script>
 </body>
 </html>
